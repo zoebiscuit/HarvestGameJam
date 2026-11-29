@@ -14,11 +14,18 @@ func _process(delta: float) -> void:
 	if area_2d.overlaps_body(player):
 		
 		sprite_2d.material = Global.highlight_material
+		
 		if Input.is_action_just_pressed("enter"):
-			#Ui.fade_animation.play("fade-in")
-			Ui.last_location = "farm"
-			Global.next_scene = "res://minigame_planting.tscn"
+			Ui.fade_animation.play("fade_in")
+			await Ui.fade_animation.animation_finished
+			
+			Global.last_player_x = player.position.x
+			Global.last_player_y = player.position.y
+			
+			Ui.last_location = "farming_minigame"
+			Global.next_scene = "res://minigame_planting_2.tscn"
 			get_tree().change_scene_to_packed(Global.loading_screen)
 			#get_tree().change_scene_to_file("res://minigame_planting.tscn")
 		
-	else: sprite_2d.material = null
+	else: 
+		sprite_2d.material = null

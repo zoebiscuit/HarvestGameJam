@@ -5,10 +5,9 @@ extends StaticBody2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
 @export var player : CharacterBody2D
-
-func _ready() -> void:
-	snoring.play()
-	pass # Replace with function body.
+@export var player_remote : RemoteTransform2D
+@export var remote : RemoteTransform2D
+@export var camera : Camera2D
 
 func _unhandled_input(event: InputEvent) -> void:
 	if area_2d.overlaps_body(player):
@@ -16,10 +15,31 @@ func _unhandled_input(event: InputEvent) -> void:
 		if !Global.grandpa_start_debrief and event.is_action_pressed("enter"):
 			start_conversation()
 			
+
+var choice: int = 1
+
+func _ready() -> void:
+	snoring.play()
+	player_remote.remote_path = camera.get_path()
+	
+	remote.update_position = false
+	remote.remote_path = camera.get_path()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
 func start_conversation():
-	player.can_move = false
+	Ui.hide()
+	
 	Global.grandpa_start_debrief = true
 	snoring.stop()
+	
+	player.can_move = false
+	
+	remote.update_position = true
+	player_remote.update_position = false
+	
 	await speech_bubble.say("mmmmmm...", "neutral")
 	await speech_bubble.say("mmmmmmHM...!", "neutral")
 	await speech_bubble.say("Who is it!?", "positive")
@@ -35,4 +55,46 @@ func start_conversation():
 	await speech_bubble.say("Anyone can tell just by looking...", "negative")
 	await speech_bubble.say("...but your old great great grandpa is sickly.", "negative")
 	await speech_bubble.say("You're a gift the sea has brought to me, grandchild.", "positive")
+	
 	player.can_move = true
+	remote.update_position = false
+	player_remote.update_position = true
+	
+	## first time its shown
+	Ui.show() 
+	Global.can_travel = true
+	##
+	
+	await get_tree().create_timer(1.0).timeout
+	Global.grandpa_casual = true
+	
+func random_convo():
+	
+	Ui.hide()
+	player.can_move = false
+	remote.update_position = true
+	player_remote.update_position = false
+	
+	Global.grandpa_casual = false
+	
+	match choice:
+		1: 
+			await speech_bubble.say("mm mmm mmmmm...", "neutral")
+		2: 
+			await speech_bubble.say("This is a horrid plot, but I'm still reading,", "neutral")
+			await speech_bubble.say("I like the idea of the story, not so much the story itself.", "neutral")
+		3: 
+			await speech_bubble.say("[shake]What is the main character doing.", "angry")
+	
+	remote.update_position = false
+	player_remote.update_position = true
+	Ui.show()
+	
+	if choice > 2:
+		choice = 1
+	else:
+		choice += 1
+	
+	player.can_move = true
+	await get_tree().create_timer(1.0).timeout
+	Global.grandpa_casual = true

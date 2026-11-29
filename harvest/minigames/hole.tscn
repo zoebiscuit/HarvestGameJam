@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c20acs3sm0bye"]
+
+[ext_resource type="Script" uid="uid://p6fctoetg8x6" path="res://minigames/hole.gd" id="1_h4vmu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i7avt"]
+size = Vector2(339, 80)
+
+[node name="Hole" type="Node2D" unique_id=1363902439]
+script = ExtResource("1_h4vmu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=866395313]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1622481870]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=298911328]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_i7avt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=743197317]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = -39.5
+offset_right = 168.0
+offset_bottom = 39.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8509804, 0.41568628, 0.3647059, 1)

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://0sjjnpigq6v"]
+
+[ext_resource type="Script" uid="uid://dfoyqe4xr83y6" path="res://minigames/target_parent.gd" id="1_1qra4"]
+[ext_resource type="Script" uid="uid://c13iko6ugedim" path="res://minigames/target.gd" id="1_qf3so"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rxf60"]
+size = Vector2(186.5, 109.5)
+
+[node name="Target" type="Node2D" unique_id=1408938773]
+script = ExtResource("1_1qra4")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=22444680]
+script = ExtResource("1_qf3so")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1963059297]
+position = Vector2(2, -4.75)
+shape = SubResource("RectangleShape2D_rxf60")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1949297755]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -92.75
+offset_top = -55.0
+offset_right = 92.75
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7252393, 0.72523934, 0.7252392, 1)

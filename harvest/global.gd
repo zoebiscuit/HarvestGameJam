@@ -25,7 +25,16 @@ var frog_casual := false
 var duck_start := false
 var duck_casual := false
 
+var dog_start := false
+var dog_casual := false
+
 var grandpa_start_debrief := false
+var grandpa_casual := false
+var can_travel := false
+
+var last_player_x : float 
+var last_player_y : float 
+
 ##
 
 var loading_screen = preload("res://loading_screen.tscn")

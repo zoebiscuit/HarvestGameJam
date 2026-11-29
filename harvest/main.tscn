@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b8xmwd4tud3ej" path="res://player.tscn" id="5_ok6jj"]
 [ext_resource type="PackedScene" uid="uid://cawl8d28clsyh" path="res://terrain/bush.tscn" id="6_facbu"]
 [ext_resource type="PackedScene" uid="uid://huiixuyd4cne" path="res://terrain/tree.tscn" id="7_b1qrp"]
+[ext_resource type="PackedScene" uid="uid://chmfsx1g4ja47" path="res://terrain/rock.tscn" id="8_4k2k6"]
 [ext_resource type="PackedScene" uid="uid://dbgwud4t4bqri" path="res://terrain/fence_parts/top_middle.tscn" id="8_come4"]
 [ext_resource type="PackedScene" uid="uid://c0nktkkwar5wc" path="res://terrain/fence_parts/side_right.tscn" id="9_h8e4i"]
 [ext_resource type="PackedScene" uid="uid://b2wmoes0ibcpg" path="res://terrain/fence_parts/top-right.tscn" id="10_4lmeg"]
@@ -61,7 +62,7 @@ size = Vector2(1031, 830)
 [node name="Main" type="Node" unique_id=27969217]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=328253252]
-position = Vector2(5013, 7280)
+position = Vector2(2229, 2349)
 limit_left = 0
 limit_top = 0
 limit_right = 8311
@@ -107,7 +108,7 @@ scale = Vector2(0.87, 0.87)
 color = Color(0.3882353, 0.7372549, 0.99215686, 1)
 
 [node name="Player" parent="PlayScene" unique_id=665135049 instance=ExtResource("5_ok6jj")]
-position = Vector2(5013, 7417)
+position = Vector2(2229, 2486)
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="PlayScene/Player" unique_id=3568664]
 position = Vector2(0, -137)
@@ -666,7 +667,87 @@ position = Vector2(3758.976, 881.81586)
 metadata/_scene_painted = true
 
 [node name="Bush21" parent="PlayScene/Terrain" unique_id=1642447955 instance=ExtResource("6_facbu")]
-position = Vector2(4824.368, 615.8939)
+position = Vector2(4760, 945)
+metadata/_scene_painted = true
+
+[node name="gardenfloor" parent="PlayScene/Terrain/Bush21" unique_id=1456549239 instance=ExtResource("8_4k2k6")]
+position = Vector2(-1908.0386, 695.67944)
+metadata/_scene_painted = true
+
+[node name="gardenfloor2" parent="PlayScene/Terrain/Bush21" unique_id=434944623 instance=ExtResource("8_4k2k6")]
+position = Vector2(-2025.3967, 509.1101)
+metadata/_scene_painted = true
+
+[node name="gardenfloor3" parent="PlayScene/Terrain/Bush21" unique_id=839236891 instance=ExtResource("8_4k2k6")]
+position = Vector2(-2350.3884, 406.79785)
+metadata/_scene_painted = true
+
+[node name="gardenfloor4" parent="PlayScene/Terrain/Bush21" unique_id=333757274 instance=ExtResource("8_4k2k6")]
+position = Vector2(-2672.371, 283.42126)
+metadata/_scene_painted = true
+
+[node name="gardenfloor5" parent="PlayScene/Terrain/Bush21" unique_id=2069062750 instance=ExtResource("8_4k2k6")]
+position = Vector2(-3018.4272, 330.96655)
+metadata/_scene_painted = true
+
+[node name="Bush" parent="PlayScene/Terrain/Bush21" unique_id=624567341 instance=ExtResource("6_facbu")]
+position = Vector2(-3393.2195, 655.8611)
+metadata/_scene_painted = true
+
+[node name="Bush2" parent="PlayScene/Terrain/Bush21" unique_id=228199739 instance=ExtResource("6_facbu")]
+position = Vector2(-3034.5107, 655.8611)
+metadata/_scene_painted = true
+
+[node name="Bush3" parent="PlayScene/Terrain/Bush21" unique_id=1821423057 instance=ExtResource("6_facbu")]
+position = Vector2(-1540.8708, 455.92493)
+metadata/_scene_painted = true
+
+[node name="Bush4" parent="PlayScene/Terrain/Bush21" unique_id=201771744 instance=ExtResource("6_facbu")]
+position = Vector2(-4125.9263, -800.14417)
+metadata/_scene_painted = true
+
+[node name="Bush5" parent="PlayScene/Terrain/Bush21" unique_id=1535832136 instance=ExtResource("6_facbu")]
+position = Vector2(-4860.9854, -165.05322)
+metadata/_scene_painted = true
+
+[node name="Bush6" parent="PlayScene/Terrain/Bush21" unique_id=667992454 instance=ExtResource("6_facbu")]
+position = Vector2(-2126.5657, -1341.1477)
+metadata/_scene_painted = true
+
+[node name="Bush7" parent="PlayScene/Terrain/Bush21" unique_id=1334875672 instance=ExtResource("6_facbu")]
+position = Vector2(-5470.2017, 1263.9028)
+metadata/_scene_painted = true
+
+[node name="Bush8" parent="PlayScene/Terrain/Bush21" unique_id=1985702174 instance=ExtResource("6_facbu")]
+position = Vector2(-5055.0405, 1087.4883)
+metadata/_scene_painted = true
+
+[node name="Bush9" parent="PlayScene/Terrain/Bush21" unique_id=1471732983 instance=ExtResource("6_facbu")]
+position = Vector2(-4195.3154, 4347.63)
+metadata/_scene_painted = true
+
+[node name="Bush10" parent="PlayScene/Terrain/Bush21" unique_id=1182429535 instance=ExtResource("6_facbu")]
+position = Vector2(450.26025, 3318.5488)
+metadata/_scene_painted = true
+
+[node name="Bush11" parent="PlayScene/Terrain/Bush21" unique_id=222529673 instance=ExtResource("6_facbu")]
+position = Vector2(-1266.8394, -800.1333)
+metadata/_scene_painted = true
+
+[node name="Bush12" parent="PlayScene/Terrain/Bush21" unique_id=1925072006 instance=ExtResource("6_facbu")]
+position = Vector2(-2110.482, -368.59875)
+metadata/_scene_painted = true
+
+[node name="Bush13" parent="PlayScene/Terrain/Bush21" unique_id=1491321017 instance=ExtResource("6_facbu")]
+position = Vector2(-3897.3716, -52.62439)
+metadata/_scene_painted = true
+
+[node name="Bush14" parent="PlayScene/Terrain/Bush21" unique_id=202657437 instance=ExtResource("6_facbu")]
+position = Vector2(-3524.7393, -464.48065)
+metadata/_scene_painted = true
+
+[node name="Bush15" parent="PlayScene/Terrain/Bush21" unique_id=666229721 instance=ExtResource("6_facbu")]
+position = Vector2(-2456.9639, -813.1421)
 metadata/_scene_painted = true
 
 [node name="TopMiddle" parent="PlayScene/Terrain" unique_id=374893923 instance=ExtResource("8_come4")]
@@ -1009,7 +1090,7 @@ metadata/_scene_painted = true
 position = Vector2(7141.468, 3802.6133)
 metadata/_scene_painted = true
 
-[node name="StaticBody2D" parent="PlayScene/Terrain" unique_id=1456549239 instance=ExtResource("18_0cbny")]
+[node name="StaticBody2D" parent="PlayScene/Terrain" unique_id=877932755 instance=ExtResource("18_0cbny")]
 position = Vector2(1803, 557)
 metadata/_scene_painted = true
 
@@ -1159,9 +1240,14 @@ position = Vector2(4643, 5025)
 [node name="Interactables" type="Node2D" parent="PlayScene" unique_id=62022517]
 y_sort_enabled = true
 
-[node name="GreatGreatGrandfather" parent="PlayScene/Interactables" unique_id=495964256 node_paths=PackedStringArray("player") instance=ExtResource("21_blkrb")]
+[node name="GreatGreatGrandfather" parent="PlayScene/Interactables" unique_id=495964256 node_paths=PackedStringArray("player", "player_remote", "remote", "camera") instance=ExtResource("21_blkrb")]
 position = Vector2(2775.3313, 1332.658)
 player = NodePath("../../Player")
+player_remote = NodePath("../../Player/RemoteTransform2D")
+remote = NodePath("RemoteTransform2D")
+camera = NodePath("../../../Camera2D")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="PlayScene/Interactables/GreatGreatGrandfather" unique_id=313557459]
 
 [node name="vertical_planter" parent="PlayScene/Interactables" unique_id=556786655 node_paths=PackedStringArray("player") instance=ExtResource("22_abqjc")]
 position = Vector2(1959, 2466)

@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://dnm76ukumfqxd" path="res://characters_town/bears.tscn" id="18_3pax5"]
 [ext_resource type="PackedScene" uid="uid://dx8lfmaxdhoyp" path="res://characters_town/shop_duck.tscn" id="19_e6scs"]
 [ext_resource type="PackedScene" uid="uid://d2xyirrmqltbu" path="res://characters_town/crab_sunbathing.tscn" id="20_5bdsr"]
+[ext_resource type="PackedScene" uid="uid://ccd3kp6pjpb18" path="res://characters_town/dog.tscn" id="21_e6scs"]
 [ext_resource type="AudioStream" uid="uid://dtqgf6cj5eq4e" path="res://SFX/Foley/leaves_wind.wav" id="25_kviaf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rxf60"]
@@ -88,7 +89,7 @@ size = Vector2(653, 534)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=328253252]
 z_as_relative = false
-position = Vector2(814, 846)
+position = Vector2(787, 898)
 limit_left = 0
 limit_top = 0
 limit_right = 8311
@@ -125,7 +126,7 @@ color = Color(0.34509805, 0.68235296, 1, 1)
 
 [node name="Player" parent="PlayScene" unique_id=665135049 instance=ExtResource("6_0nhun")]
 y_sort_enabled = true
-position = Vector2(814, 846)
+position = Vector2(787, 898)
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="PlayScene/Player" unique_id=3568664]
 remote_path = NodePath("../../../Camera2D")
@@ -934,6 +935,18 @@ remote = NodePath("RemoteTransform2D")
 camera = NodePath("../../../Camera2D")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="PlayScene/Characters/crab" unique_id=2133026116]
+remote_path = NodePath("../../../Camera2D")
+
+[node name="dog" parent="PlayScene/Characters" unique_id=1705291581 node_paths=PackedStringArray("player", "player_remote", "remote", "camera") instance=ExtResource("21_e6scs")]
+position = Vector2(4995, 2706)
+scale = Vector2(0.7670741, 0.7670741)
+player = NodePath("../../Player")
+player_remote = NodePath("../../Player/RemoteTransform2D")
+remote = NodePath("RemoteTransform2D")
+camera = NodePath("../../../Camera2D")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="PlayScene/Characters/dog" unique_id=596734665]
+position = Vector2(92.56, -100)
 remote_path = NodePath("../../../Camera2D")
 
 [node name="Portal" type="Area2D" parent="PlayScene" unique_id=1658584691]

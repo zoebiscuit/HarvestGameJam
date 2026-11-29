@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://ccd3kp6pjpb18"]
+
+[ext_resource type="PackedScene" uid="uid://boclgs3nc0qty" path="res://tools/speech_bubble.tscn" id="1_t8bs2"]
+[ext_resource type="Script" uid="uid://b8exwm3k0kwtm" path="res://characters_town/dog.gd" id="1_yjy7r"]
+[ext_resource type="AudioStream" uid="uid://218pjyviuqho" path="res://SFX/538226__zoeyholt__violin-music.ogg" id="3_krftl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3lf3"]
+size = Vector2(438.3333, 340.8333)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yjy7r"]
+load_path = "res://.godot/imported/characters.png-88520683499aeaed0a9487423f02cf31.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krftl"]
+atlas = SubResource("CompressedTexture2D_yjy7r")
+region = Rect2(1414, 114, 528, 676)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tp8rw"]
+radius = 297.04562
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1456549239]
+y_sort_enabled = true
+scale = Vector2(0.6, 0.6)
+script = ExtResource("1_yjy7r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=258342823]
+position = Vector2(9.166666, -12.916666)
+shape = SubResource("RectangleShape2D_h3lf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=829577171]
+use_parent_material = true
+texture = SubResource("AtlasTexture_krftl")
+offset = Vector2(0, -92.075)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=573429375]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1971223919]
+position = Vector2(8.333332, -135)
+shape = SubResource("CircleShape2D_tp8rw")
+
+[node name="SpeechBubble" parent="." unique_id=120089912 instance=ExtResource("1_t8bs2")]
+position = Vector2(114.99999, -635)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=104891787]
+stream = ExtResource("3_krftl")
+volume_db = 5.42
+autoplay = true
+max_distance = 808.0
+playback_type = 1

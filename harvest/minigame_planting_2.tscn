@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://cnfst8hsap1g"]
+
+[ext_resource type="Script" uid="uid://bxth7iueuvla1" path="res://minigame_planting_2.gd" id="1_78rse"]
+[ext_resource type="PackedScene" uid="uid://15wiavieedci" path="res://minigames/shovel.tscn" id="2_ngjnx"]
+[ext_resource type="PackedScene" uid="uid://0sjjnpigq6v" path="res://minigames/target.tscn" id="3_ngjnx"]
+[ext_resource type="Texture2D" uid="uid://dlk51ot6kso11" path="res://img/inventory.png" id="4_smhux"]
+[ext_resource type="AudioStream" uid="uid://hbfjf8fagcm7" path="res://SFX/731612__seth_makes_sounds__almostsummer.ogg" id="5_us6ps"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_us6ps"]
+load_path = "res://.godot/imported/inventory.png-0c0aacd32ac75eaed9f547d8754b92db.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4jty"]
+atlas = SubResource("CompressedTexture2D_us6ps")
+region = Rect2(315, 8, 225, 281)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_us6ps"]
+radius = 85.0
+height = 208.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngjnx"]
+atlas = ExtResource("4_smhux")
+region = Rect2(837, 5, 294, 281)
+
+[sub_resource type="Gradient" id="Gradient_us6ps"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.3202417, 0.40785497)
+colors = PackedColorArray(0.34117648, 0.2509804, 0.8862745, 1, 0.8600636, 0.96490306, 0.9974186, 0.7764706, 0.47843137, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qcnbq"]
+gradient = SubResource("Gradient_us6ps")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_i7avt"]
+_data = [Vector2(0.8784404, 0.24223602), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[node name="MinigamePlanting" type="Control" unique_id=578318437]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_78rse")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=874095773]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shovel" parent="." unique_id=225515253 instance=ExtResource("2_ngjnx")]
+visible = false
+position = Vector2(1724, 774)
+
+[node name="Target_1" parent="." unique_id=1408938773 instance=ExtResource("3_ngjnx")]
+position = Vector2(266, 978)
+
+[node name="Target_2" parent="." unique_id=1814762955 instance=ExtResource("3_ngjnx")]
+position = Vector2(740, 978)
+
+[node name="Target_3" parent="." unique_id=23104815 instance=ExtResource("3_ngjnx")]
+position = Vector2(1214, 978)
+
+[node name="Target_4" parent="." unique_id=1107747544 instance=ExtResource("3_ngjnx")]
+position = Vector2(1659, 978)
+
+[node name="Seeds" type="Node2D" parent="." unique_id=1619658936]
+
+[node name="Sprite2D" type="Sprite2D" parent="Seeds" unique_id=1167611925]
+texture = SubResource("AtlasTexture_x4jty")
+
+[node name="Area2D" type="Area2D" parent="Seeds" unique_id=2074005953]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Seeds/Area2D" unique_id=141917090]
+shape = SubResource("CapsuleShape2D_us6ps")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1724132510]
+stream = ExtResource("5_us6ps")
+autoplay = true
+
+[node name="WateringCan" type="Node2D" parent="." unique_id=1357550123]
+position = Vector2(600, 304)
+
+[node name="Sprite2D" type="Sprite2D" parent="WateringCan" unique_id=1158020736]
+texture = SubResource("AtlasTexture_ngjnx")
+
+[node name="Area2D" type="Area2D" parent="WateringCan" unique_id=171064368]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WateringCan/Area2D" unique_id=2135732474]
+shape = SubResource("CapsuleShape2D_us6ps")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="WateringCan" unique_id=451636429]
+position = Vector2(112, 13)
+amount = 20
+texture = SubResource("GradientTexture2D_qcnbq")
+lifetime = 0.7
+emission_shape = 1
+emission_sphere_radius = 1.11
+direction = Vector2(1, 0.3)
+spread = 20.0
+initial_velocity_min = 120.0
+initial_velocity_max = 180.0
+scale_amount_min = 10.0
+scale_amount_max = 13.0
+scale_amount_curve = SubResource("Curve_i7avt")

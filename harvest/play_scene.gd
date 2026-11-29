@@ -13,7 +13,7 @@ func _ready() -> void:
 	# NOTE DO NOT FORGET TO TURN THIS BACK ON IF OFF!!!
 	match Ui.last_location:
 		"start":
-			Ui.show()
+			Ui.hide()
 			PauseMenu.can_open = false
 			
 			player.can_move = false
@@ -34,8 +34,8 @@ func _ready() -> void:
 			await Ui.fade_animation.animation_finished
 			player.can_move = true
 			Ui.currently_teleporting = false
-		"farm":
-			player.position = Vector2(player.position.x, player.position.y)
+		"farming_minigame":
+			player.position = Vector2(Global.last_player_x, Global.last_player_y)
 			player.can_move = false
 			player.anim_sprite.set_animation("side_idle")
 			
@@ -43,6 +43,7 @@ func _ready() -> void:
 			await Ui.fade_animation.animation_finished
 			player.can_move = true
 			Ui.currently_teleporting = false
+	
 	
 	Ui.show()
 	PauseMenu.can_open = true

@@ -6,8 +6,8 @@ extends Sprite2D
 var support = false
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	self/$Area2D.area_entered.connect(_on_area_2d_area_entered) # Replace with function body.
+#func _ready() -> void:
+	#planted_seeds.area_entered.connect(_on_area_2d_area_entered) # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -491,7 +491,7 @@ atlas = ExtResource("27_h0j5p")
 region = Rect2(1120, 1120, 560, 560)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rxf60"]
-blend_mode = 1
+light_mode = 1
 
 [node name="Credits" type="Node" unique_id=27969217]
 
@@ -836,8 +836,9 @@ texture = SubResource("AtlasTexture_rxf60")
 position = Vector2(4497, 11831.001)
 scale = Vector2(6.384615, 6.3846154)
 color = Color(0.93922454, 0.43466303, 0.25374067, 0.54509807)
-energy = 2.37
+energy = 6.12
 texture = ExtResource("17_hh5ci")
+texture_scale = 1.23
 
 [node name="RichTextLabel" type="RichTextLabel" parent="PlayScene" unique_id=1665126948]
 material = SubResource("CanvasItemMaterial_rxf60")
@@ -889,4 +890,4 @@ attenuation = 0.0769467
 playback_type = 1
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2086700712]
-color = Color(0.7482474, 0.4780381, 0.5029418, 1)
+color = Color(0.7137255, 0.27058825, 0.22745098, 1)

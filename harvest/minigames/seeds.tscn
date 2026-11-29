@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bdh80b0br6lvf"]
+
+[ext_resource type="Script" uid="uid://edhgf7fcdtrr" path="res://minigames/seeds.gd" id="1_a1nit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0cw7c"]
+size = Vector2(163, 80)
+
+[node name="Node2D" type="Node2D" unique_id=421482859]
+script = ExtResource("1_a1nit")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2146280842]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1969312419]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=69724622]
+position = Vector2(-1.5, 0)
+shape = SubResource("RectangleShape2D_0cw7c")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=577561936]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -84.0
+offset_top = -39.5
+offset_right = 79.0
+offset_bottom = 39.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.41568628, 0.9372549, 0.3647059, 1)
