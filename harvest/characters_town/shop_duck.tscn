@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dx8lfmaxdhoyp"]
 
+[ext_resource type="Script" uid="uid://cyrnhkmbsgb5i" path="res://characters_town/shop_duck.gd" id="1_eiygc"]
 [ext_resource type="PackedScene" uid="uid://boclgs3nc0qty" path="res://tools/speech_bubble.tscn" id="1_s6cj6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eiygc"]
@@ -12,9 +13,14 @@ load_path = "res://.godot/imported/characters.png-88520683499aeaed0a9487423f02cf
 atlas = SubResource("CompressedTexture2D_h4bfs")
 region = Rect2(840, 0, 560, 560)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rxf60"]
+radius = 301.66666
+height = 603.3333
+
 [node name="StaticBody2D" type="StaticBody2D" unique_id=1456549239]
 y_sort_enabled = true
 scale = Vector2(0.6, 0.6)
+script = ExtResource("1_eiygc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=258342823]
 position = Vector2(21.875011, -12.499992)
@@ -25,8 +31,11 @@ use_parent_material = true
 texture = SubResource("AtlasTexture_rxf60")
 
 [node name="SpeechBubble" parent="." unique_id=120089912 instance=ExtResource("1_s6cj6")]
+position = Vector2(37.275, -415.902)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1737826080]
 position = Vector2(0, -376.66666)
 
-[node name="Area2D" type="Area2D" parent="SpeechBubble" unique_id=1737826080]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SpeechBubble/Area2D" unique_id=1813252363]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1813252363]
+position = Vector2(23.333332, 345)
+shape = SubResource("CapsuleShape2D_rxf60")

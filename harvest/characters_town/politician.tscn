@@ -30,6 +30,6 @@ position = Vector2(-3.333333, -370)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="." unique_id=360768877]
 stream = ExtResource("4_8j53i")
-volume_db = -14.597
-pitch_scale = 1.5
+volume_db = -12.772
+pitch_scale = 1.15
 playback_type = 1

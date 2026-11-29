@@ -22,6 +22,9 @@ var crab_casual := false
 var frog_start := false
 var frog_casual := false
 
+var duck_start := false
+var duck_casual := false
+
 var grandpa_start_debrief := false
 ##
 

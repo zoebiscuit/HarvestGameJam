@@ -140,7 +140,7 @@ polygon = PackedVector2Array(8377, 16964, 8, 16913, -15, 5759, -15, 6220, 905, 5
 polygon = PackedVector2Array(-46, 8372, 5, -10, 4578.3965, 11.345398, 8361, 29, 8361, 8461, 9609, 8473, 9380, -876, -963, -1003, -1269, 8601)
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="PlayScene/Borders" unique_id=1096895052]
-polygon = PackedVector2Array(1906, 544, 2207, 481, 2207, 351, 2328, 326, 2324, 247, 3013, 243, 3042, 339, 3159, 360, 3163, 736, 2211, 719, 2211, 861, 3464, 869, 4642, 26, 5060, 301, 4776, 518, 4955, 669, 5536, 351, 6630, 310, 6635, 982, 7608, 1016, 7612, 556, 8368, 556, 8418, 2168, 7761, 2057, 7768, 1861, 7353, 1767, 7324, 2198, 7729, 2290, 7813, 2849, 7604, 3330, 8397, 3342, 8920, 3004, 8406, -162, 6630, -171, 5862, -225, 1889, -258)
+polygon = PackedVector2Array(1906, 544, 2207, 481, 2207, 351, 2328, 326, 2324, 247, 3013, 243, 3042, 339, 3159, 360, 3163, 736, 2211, 719, 2211, 861, 3464, 869, 4642, 26, 5060, 301, 4776, 518, 4955, 669, 5536, 351, 5754, 307, 5942, 499, 5950, 678, 5963, 1230, 6485, 1134, 6481, 591, 6630, 310, 6635, 982, 7608, 1016, 7612, 556, 8368, 556, 8418, 2168, 7761, 2057, 7768, 1861, 7353, 1767, 7324, 2198, 7729, 2290, 7813, 2849, 7604, 3330, 8397, 3342, 8920, 3004, 8406, -162, 6630, -171, 5862, -225, 1889, -258)
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="PlayScene/Borders" unique_id=161444216]
 polygon = PackedVector2Array(6213, 3004, 7249, 3092, 7086, 3639, 7270, 4261, 7270, 4641, 7044, 5159, 6317, 5210, 6234, 4792, 6305, 4349, 6263, 3923, 6338, 3605, 6313, 3372)
@@ -895,6 +895,7 @@ camera = NodePath("../../../Camera2D")
 
 [node name="frog" parent="PlayScene/Characters" unique_id=1955824146 node_paths=PackedStringArray("player", "player_remote", "remote", "camera") instance=ExtResource("17_6w0in")]
 position = Vector2(2903, 1106)
+scale = Vector2(0.765, 0.765)
 player = NodePath("../../Player")
 player_remote = NodePath("../../Player/RemoteTransform2D")
 remote = NodePath("RemoteTransform2D")
@@ -914,8 +915,13 @@ camera = NodePath("../../../Camera2D")
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="PlayScene/Characters/bears" unique_id=1911214029]
 remote_path = NodePath("../../../Camera2D")
 
-[node name="bigduck" parent="PlayScene/Characters" unique_id=1968431077 instance=ExtResource("19_e6scs")]
+[node name="bigduck" parent="PlayScene/Characters" unique_id=1968431077 node_paths=PackedStringArray("player", "player_remote", "remote", "camera") instance=ExtResource("19_e6scs")]
 position = Vector2(8019, 863)
+scale = Vector2(0.67790973, 0.67790973)
+player = NodePath("../../Player")
+player_remote = NodePath("../../Player/RemoteTransform2D")
+remote = NodePath("RemoteTransform2D")
+camera = NodePath("../../../Camera2D")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="PlayScene/Characters/bigduck" unique_id=1919760418]
 remote_path = NodePath("../../../Camera2D")
