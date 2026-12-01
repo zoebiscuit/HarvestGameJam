@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://domhm5yuqkyji" path="res://terrain/small_big.tscn" id="15_an74x"]
 [ext_resource type="PackedScene" uid="uid://c60m60xts43ok" path="res://terrain/rock_small.tscn" id="16_ditui"]
 [ext_resource type="FontFile" uid="uid://cugn4yssf4ect" path="res://font/BadComic_Font_0_98/OpenType (.otf)/BadComic-Italic.otf" id="17_fa2y2"]
-[ext_resource type="Texture2D" uid="uid://nop2q3miks1m" path="res://img/dot.png" id="17_hh5ci"]
+[ext_resource type="Texture2D" uid="uid://7yc8rstu540c" path="res://img/v793-ning-02 Background Removed.png" id="17_hh5ci"]
 [ext_resource type="PackedScene" uid="uid://da4dcfn1ua5fe" path="res://terrain/seashells.tscn" id="17_lep1p"]
 [ext_resource type="PackedScene" uid="uid://vuxhedmi3csx" path="res://terrain/sign.tscn" id="19_0gymt"]
 [ext_resource type="AudioStream" uid="uid://gcuwkq4i8teb" path="res://SFX/Songs/770969__nicpressley__jazz-chords-gm-approximately.ogg" id="19_hh5ci"]
@@ -490,8 +490,26 @@ _data = {
 atlas = ExtResource("27_h0j5p")
 region = Rect2(1120, 1120, 560, 560)
 
+[sub_resource type="Gradient" id="Gradient_xcmwb"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.652568)
+colors = PackedColorArray(0.87058824, 0.5882353, 0.7137255, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_us6ps"]
+gradient = SubResource("Gradient_xcmwb")
+width = 99
+height = 98
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.02, 1.03)
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rxf60"]
 light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_3wb5j"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fa2y2"]
+gradient = SubResource("Gradient_3wb5j")
 
 [node name="Credits" type="Node" unique_id=27969217]
 
@@ -837,8 +855,7 @@ position = Vector2(4497, 11831.001)
 scale = Vector2(6.384615, 6.3846154)
 color = Color(0.93922454, 0.43466303, 0.25374067, 0.54509807)
 energy = 6.12
-texture = ExtResource("17_hh5ci")
-texture_scale = 1.23
+texture = SubResource("GradientTexture2D_us6ps")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="PlayScene" unique_id=1665126948]
 material = SubResource("CanvasItemMaterial_rxf60")
@@ -874,20 +891,35 @@ We've spent a collective ## hours in 2 weeks making this.
 <3"
 horizontal_alignment = 1
 
+[node name="PointLight2D" type="PointLight2D" parent="PlayScene" unique_id=1098720751]
+position = Vector2(5466.993, 5565.721)
+rotation = 3.14146
+scale = Vector2(0.2787661, 0.13706967)
+color = Color(0.93922454, 0.43466303, 0.25374067, 0.54509807)
+energy = 0.59
+texture = ExtResource("17_hh5ci")
+texture_scale = 0.77
+
+[node name="PointLight2D2" type="PointLight2D" parent="PlayScene" unique_id=286896512]
+position = Vector2(5460.7026, 5343.8076)
+rotation = 3.14146
+scale = Vector2(10.7659025, 6.5931716)
+color = Color(0.93922454, 0.43466303, 0.25374067, 0.54509807)
+energy = 2.73
+texture = SubResource("GradientTexture2D_fa2y2")
+texture_scale = 0.77
+
 [node name="Wind" type="AudioStreamPlayer2D" parent="." unique_id=1390904632]
 position = Vector2(5094, 5932)
 stream = ExtResource("29_uyqir")
-volume_db = 15.165
+volume_db = 24.0
 autoplay = true
 
-[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1623162813]
-position = Vector2(4424, 9931)
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1666787549]
 stream = ExtResource("19_hh5ci")
-volume_db = 5.867
+volume_db = 4.581
 autoplay = true
-max_distance = 7000.0
-attenuation = 0.0769467
 playback_type = 1
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2086700712]
-color = Color(0.7137255, 0.27058825, 0.22745098, 1)
+color = Color(0.53077626, 0.2615719, 0.33337605, 1)

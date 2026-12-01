@@ -89,7 +89,7 @@ size = Vector2(653, 534)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=328253252]
 z_as_relative = false
-position = Vector2(787, 898)
+position = Vector2(826, 944)
 limit_left = 0
 limit_top = 0
 limit_right = 8311
@@ -126,7 +126,7 @@ color = Color(0.34509805, 0.68235296, 1, 1)
 
 [node name="Player" parent="PlayScene" unique_id=665135049 instance=ExtResource("6_0nhun")]
 y_sort_enabled = true
-position = Vector2(787, 898)
+position = Vector2(826, 944)
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="PlayScene/Player" unique_id=3568664]
 remote_path = NodePath("../../../Camera2D")
@@ -953,6 +953,14 @@ remote_path = NodePath("../../../Camera2D")
 position = Vector2(227, 655)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayScene/Portal" unique_id=1555303720]
+position = Vector2(84.5, 166)
+shape = SubResource("RectangleShape2D_rxf60")
+debug_color = Color(0.72221476, 0.2476643, 1, 0.41960785)
+
+[node name="Portal_Minigame" type="Area2D" parent="PlayScene" unique_id=441876220]
+position = Vector2(7322, 3846)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayScene/Portal_Minigame" unique_id=1919647897]
 position = Vector2(84.5, 166)
 shape = SubResource("RectangleShape2D_rxf60")
 debug_color = Color(0.72221476, 0.2476643, 1, 0.41960785)

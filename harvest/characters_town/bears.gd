@@ -71,7 +71,7 @@ func start_conversation():
 	bear_3.say("Yeah.", "positive")
 	await bear_2.say("Yeah!!", "positive")
 	
-	Ui.add_support(5)
+	Ui.add_support(15)
 	player.can_move = true
 	remote.update_position = false
 	player_remote.update_position = true

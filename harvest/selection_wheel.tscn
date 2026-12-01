@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://5g0trtfgfiyl" path="res://wheel_option.gd" id="2_0isde"]
 [ext_resource type="Texture2D" uid="uid://bnw1ngfyj617q" path="res://icon.svg" id="3_1b50i"]
 [ext_resource type="Texture2D" uid="uid://u71cfknpg3rv" path="res://img/ItemMenu1.png" id="4_1b50i"]
+[ext_resource type="Texture2D" uid="uid://bmyq83fd40me3" path="res://items/seeds.tres" id="4_1yo78"]
+[ext_resource type="Texture2D" uid="uid://dhwptcmgb16qh" path="res://items/produce.tres" id="4_5cebd"]
 [ext_resource type="Texture2D" uid="uid://dlk51ot6kso11" path="res://img/inventory.png" id="4_vcnht"]
 [ext_resource type="AudioStream" uid="uid://cmip1y1bwfey2" path="res://SFX/Actions/Highlight_06.ogg" id="5_v5lg8"]
 [ext_resource type="AudioStream" uid="uid://cua2hqp8wxmp8" path="res://SFX/Menus/Menu_Open_05.ogg" id="6_4l438"]
@@ -15,22 +17,6 @@ atlas = ExtResource("3_1b50i")
 region = Rect2(0, 0, 1, 1)
 script = ExtResource("2_0isde")
 name = "None"
-metadata/_custom_type_script = "uid://5g0trtfgfiyl"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0isde"]
-atlas = ExtResource("4_vcnht")
-region = Rect2(0, 0, 280, 280)
-script = ExtResource("2_0isde")
-name = "Produce"
-count = 6
-metadata/_custom_type_script = "uid://5g0trtfgfiyl"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1b50i"]
-atlas = ExtResource("4_vcnht")
-region = Rect2(290.53192, 0, 269.46808, 280)
-script = ExtResource("2_0isde")
-name = "Seeds"
-count = 14
 metadata/_custom_type_script = "uid://5g0trtfgfiyl"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6tlpn"]
@@ -54,7 +40,7 @@ bkg_color = Color(0.7490196, 0.4117647, 0.40392157, 0)
 line_color = Color(0.9337432, 0.80241466, 0.61314154, 1)
 line_width = 8
 highlight_color = Color(0.81960785, 0.14509805, 0.2, 0.5921569)
-options = Array[ExtResource("2_0isde")]([SubResource("AtlasTexture_v5lg8"), SubResource("AtlasTexture_0isde"), SubResource("AtlasTexture_1b50i"), SubResource("AtlasTexture_6tlpn")])
+options = Array[ExtResource("2_0isde")]([SubResource("AtlasTexture_v5lg8"), ExtResource("4_5cebd"), ExtResource("4_1yo78"), SubResource("AtlasTexture_6tlpn")])
 
 [node name="Count" type="Label" parent="." unique_id=1779747234]
 layout_mode = 0

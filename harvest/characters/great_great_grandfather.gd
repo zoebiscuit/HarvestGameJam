@@ -42,19 +42,27 @@ func start_conversation():
 	
 	await speech_bubble.say("mmmmmm...", "neutral")
 	await speech_bubble.say("mmmmmmHM...!", "neutral")
-	await speech_bubble.say("Who is it!?", "positive")
-	await speech_bubble.say("Oh. It's you!", "positive")
+	await speech_bubble.say("Who is it!?", "angry")
+	await speech_bubble.say("Oh. It's my amazing grandchild!", "positive")
 	await speech_bubble.say("I'm in dire need of your help!", "positive")
 	await speech_bubble.say("You must've read my letter.", "positive")
 	await speech_bubble.say("An [shake]EVIL[/shake] man has entered the island,", "neutral")
-	await speech_bubble.say("and my business has gone down since.", "neutral")
-	await speech_bubble.say("I, of course, am doing well,", "neutral")
-	await speech_bubble.say("but I've become maybe too weak to take care of my garden alone.", "neutral")
-	await speech_bubble.say("I don't care for the politician's name,", "neutral")
-	await speech_bubble.say("but I remember he had a oddly long nose...", "neutral")
+	await speech_bubble.say("and has made my garden loose customers.", "negative")
 	await speech_bubble.say("Anyone can tell just by looking...", "negative")
-	await speech_bubble.say("...but your old great great grandpa is sickly.", "negative")
-	await speech_bubble.say("You're a gift the sea has brought to me, grandchild.", "positive")
+	await speech_bubble.say("...but your old great great grandpa has been sickly these past months.", "negative")
+	await speech_bubble.say("My garden hasn't boded well because of that,", "neutral")
+	await speech_bubble.say("and I've become maybe too weak to take care of it alone.", "neutral")
+	await speech_bubble.say("We need to bring back the vitality of this garden!", "positive")
+	await speech_bubble.say("Here, I'll give you seeds to-", "neutral")
+	await speech_bubble.say("...", "")
+	await speech_bubble.say("What? You have seeds already?", "neutral")
+	await speech_bubble.say("WOW!", "positive")
+	await speech_bubble.say("I've never seen seeds quite likes these before.", "neutral")
+	await speech_bubble.say("These might be just the thing to bounce back my garden!", "positive")
+	await speech_bubble.say("To plant them, walk up to a planter and PRESS ENTER.", "neutral")
+	await speech_bubble.say("[wave]If you need more help, visit the HELP TAB in the PAUSE MENU's SETTINGS.", "neutral")
+	await speech_bubble.say("[shake]I had to find that out the hard way.", "negative")
+	
 	
 	player.can_move = true
 	remote.update_position = false
@@ -79,7 +87,7 @@ func random_convo():
 	
 	match choice:
 		1: 
-			await speech_bubble.say("mm mmm mmmmm...", "neutral")
+			await speech_bubble.say("You're a gift the ocean has brought to me, sprout.", "positive")
 		2: 
 			await speech_bubble.say("This is a horrid plot, but I'm still reading,", "neutral")
 			await speech_bubble.say("I like the idea of the story, not so much the story itself.", "neutral")

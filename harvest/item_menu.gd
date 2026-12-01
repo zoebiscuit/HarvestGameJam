@@ -9,7 +9,7 @@ func _ready() -> void:
 	selection_wheel.hide()
 	current_selection.show()
 	
-	selected_null = selection_wheel.options[1]
+	selected_null = selection_wheel.options[2]
 	
 func _process(delta: float) -> void:
 	

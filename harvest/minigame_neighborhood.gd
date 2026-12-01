@@ -18,6 +18,9 @@ signal drop_graded
 
 func _ready() -> void:
 	
+	Ui.fade_animation.play("fade_out")
+	await Ui.fade_animation.animation_finished
+	
 	animation.play("default")
 	Ui.show()
 	Ui.item_menu.can_open = false # NOTEL turn this back on bro
@@ -25,19 +28,26 @@ func _ready() -> void:
 	for option in Ui.item_menu.selection_wheel.options:
 		if option.name == "Produce":
 			
-			var speed = 1.0 * option.count
+			var speed = max(0.1 * option.count, 0.6)
 			
 			for trials in option.count: # for every produce there is one trial
 				await trial(speed)
 				await drop_graded
-				speed -= 1.0
+				speed = max(speed - 0.1, 0.6)
 				
 				option.count -= 1
 				print(option.count)
 			
 			print(option.count)
 			option.count = 0 # used them all
-			
+	
+	
+	Ui.fade_animation.play("fade_in")
+	await Ui.fade_animation.animation_finished
+		
+	Ui.last_location = "neighborhood_minigame"
+	Global.next_scene = "res://terrain/town.tscn"
+	get_tree().change_scene_to_packed(Global.loading_screen)
 	
 
 func _process(delta: float) -> void:
@@ -71,14 +81,13 @@ func drop(): # grading for placement!
 	
 	if ticker_area.overlaps_area(target_area):
 		accept.play()
-		Ui.add_support(5)
+		Ui.add_support(7)
 		animation.play("success")
 		
 	else: 
 		fail.play()
 		
 		Ui.lose_confidence(10)
-		Ui.lose_support(5)
 		animation.play("fail")
 		
 		

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bq8cauelct8bc"]
+
+[ext_resource type="Texture2D" uid="uid://u71cfknpg3rv" path="res://img/ItemMenu1.png" id="1_sdd0f"]
+
+[node name="Clock" type="Node2D" unique_id=1915769802]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1221402793]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("1_sdd0f")
+
+[node name="Minute" type="Line2D" parent="." unique_id=448871490]
+points = PackedVector2Array(219, 0, 0, 0)
+
+[node name="Hour" type="Line2D" parent="." unique_id=890040406]
+points = PackedVector2Array(109, 0, 0, 0)
+default_color = Color(0.37036446, 0.3703645, 0.37036446, 1)

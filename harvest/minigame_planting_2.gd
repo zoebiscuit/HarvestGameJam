@@ -25,8 +25,8 @@ signal all_watered
 signal advance
 
 func _ready() -> void:
-	Ui.hide()
 	Ui.item_menu.can_open = false
+	Ui.show()
 	
 	seeds_holder.hide()
 	watering_can.hide()
@@ -62,6 +62,12 @@ func _ready() -> void:
 	
 	#watering
 	await water_plants()
+	
+	match Global.current_planter:
+		1: Ui.timer.planter_1.set_timer() # NOTE: SET THE TIMER!!!
+		2: Ui.timer.planter_2.set_timer() # NOTE: SET THE TIMER!!!
+		3: Ui.timer.planter_3.set_timer() # NOTE: SET THE TIMER!!!
+		4: Ui.timer.planter_4.set_timer() # NOTE: SET THE TIMER!!!
 	
 	Ui.fade_animation.play("fade_in")
 	await Ui.fade_animation.animation_finished
@@ -169,6 +175,7 @@ func grade(spawned: Node2D, area: Area2D, is_digging: bool = false):
 		dig_fail()
 			
 func dig_fail():
+	Ui.lose_confidence(10)
 	fail = true
 	grading = false
 	print("fail")

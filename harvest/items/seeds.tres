@@ -1,0 +1,12 @@
+[gd_resource type="AtlasTexture" script_class="WheelOption" format=3 uid="uid://bmyq83fd40me3"]
+
+[ext_resource type="Texture2D" uid="uid://dlk51ot6kso11" path="res://img/inventory.png" id="1_give8"]
+[ext_resource type="Script" uid="uid://5g0trtfgfiyl" path="res://wheel_option.gd" id="2_sen45"]
+
+[resource]
+atlas = ExtResource("1_give8")
+region = Rect2(290.53192, 0, 269.46808, 280)
+script = ExtResource("2_sen45")
+name = "Seeds"
+count = 16
+metadata/_custom_type_script = "uid://5g0trtfgfiyl"

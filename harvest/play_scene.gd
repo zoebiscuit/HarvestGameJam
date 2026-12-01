@@ -13,7 +13,7 @@ func _ready() -> void:
 	# NOTE DO NOT FORGET TO TURN THIS BACK ON IF OFF!!!
 	match Ui.last_location:
 		"start":
-			Ui.hide()
+			Ui.show()
 			PauseMenu.can_open = false
 			
 			player.can_move = false
@@ -57,6 +57,20 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if portal.overlaps_body(player) and not Ui.currently_teleporting:
+		
+		if not Global.grandpa_start_debrief:
+			Ui.currently_teleporting = true 
+			player.can_move = false
+			player.anim_sprite.set_animation("side_idle")
+			player.anim_sprite.flip_h = true
+			player.position = Vector2(6475.0, 1137.0)
+			
+			await Ui.show_window("Lack Grandpa")
+			
+			player.can_move = true
+			Ui.currently_teleporting = false
+			return
+		
 		Ui.currently_teleporting = true
 		
 		

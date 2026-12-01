@@ -31,7 +31,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"fail",
-"speed": 4.0
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -42,7 +42,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"success",
-"speed": 4.0
+"speed": 1.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jrq8m"]
@@ -73,7 +73,6 @@ grow_vertical = 2
 
 [node name="Texture" type="AnimatedSprite2D" parent="Graphic" unique_id=1375696547]
 sprite_frames = SubResource("SpriteFrames_rxf60")
-animation = &"success"
 
 [node name="Band" type="Control" parent="." unique_id=1628707795]
 layout_mode = 1

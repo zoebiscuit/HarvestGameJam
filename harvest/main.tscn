@@ -62,7 +62,7 @@ size = Vector2(1031, 830)
 [node name="Main" type="Node" unique_id=27969217]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=328253252]
-position = Vector2(2229, 2349)
+position = Vector2(5105, 7170)
 limit_left = 0
 limit_top = 0
 limit_right = 8311
@@ -108,7 +108,7 @@ scale = Vector2(0.87, 0.87)
 color = Color(0.3882353, 0.7372549, 0.99215686, 1)
 
 [node name="Player" parent="PlayScene" unique_id=665135049 instance=ExtResource("5_ok6jj")]
-position = Vector2(2229, 2486)
+position = Vector2(5105, 7307)
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="PlayScene/Player" unique_id=3568664]
 position = Vector2(0, -137)
@@ -1250,27 +1250,31 @@ camera = NodePath("../../../Camera2D")
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="PlayScene/Interactables/GreatGreatGrandfather" unique_id=313557459]
 
 [node name="vertical_planter" parent="PlayScene/Interactables" unique_id=556786655 node_paths=PackedStringArray("player") instance=ExtResource("22_abqjc")]
-position = Vector2(1959, 2466)
+position = Vector2(1959, 2375.2)
 scale = Vector2(0.36, 0.36)
 player = NodePath("../../Player")
+number = 1
 metadata/_scene_painted = true
 
 [node name="vertical_planter2" parent="PlayScene/Interactables" unique_id=995295315 node_paths=PackedStringArray("player") instance=ExtResource("22_abqjc")]
-position = Vector2(3096, 2466)
+position = Vector2(3096, 2375.2)
 scale = Vector2(0.36, 0.36)
 player = NodePath("../../Player")
+number = 4
 metadata/_scene_painted = true
 
 [node name="horizontal_planter2" parent="PlayScene/Interactables" unique_id=2119888091 node_paths=PackedStringArray("player") instance=ExtResource("23_6iyjs")]
 position = Vector2(2793, 2735)
 scale = Vector2(0.36, 0.36)
 player = NodePath("../../Player")
+number = 3
 metadata/_scene_painted = true
 
 [node name="horizontal_planter3" parent="PlayScene/Interactables" unique_id=667648640 node_paths=PackedStringArray("player") instance=ExtResource("23_6iyjs")]
 position = Vector2(2289, 2735)
 scale = Vector2(0.36, 0.36)
 player = NodePath("../../Player")
+number = 2
 metadata/_scene_painted = true
 
 [node name="Boat" type="Node2D" parent="PlayScene" unique_id=880378050]
@@ -1337,7 +1341,7 @@ volume_db = 9.336
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1233279197]
 stream = ExtResource("31_pjyto")
-volume_db = 9.336
+volume_db = 6.129
 playback_type = 1
 
 [node name="OpeningMusic" type="AudioStreamPlayer" parent="." unique_id=1915171922]

@@ -8,6 +8,14 @@
 [ext_resource type="Texture2D" uid="uid://vbt1l3cbfsog" path="res://img/prog1.png" id="5_cqqi3"]
 [ext_resource type="Texture2D" uid="uid://d1rtb2q1qvch5" path="res://img/face.png" id="6_cqqi3"]
 [ext_resource type="Texture2D" uid="uid://dcs4mkdv5uja0" path="res://img/prog2.png" id="6_fr3dv"]
+[ext_resource type="Shader" uid="uid://bpo1cie3dsbim" path="res://tools/blur.gdshader" id="9_fr3dv"]
+[ext_resource type="Theme" uid="uid://btibvqkkc41uo" path="res://themes/GeneralButtonTheme.tres" id="10_m2lxi"]
+[ext_resource type="FontFile" uid="uid://cugn4yssf4ect" path="res://font/BadComic_Font_0_98/OpenType (.otf)/BadComic-Italic.otf" id="11_7yb82"]
+[ext_resource type="Texture2D" uid="uid://dse8wf7p08ukn" path="res://img/Ninepactrect1.png" id="11_jlh77"]
+[ext_resource type="FontFile" uid="uid://35x8s385apnx" path="res://font/BadComic_Font_0_98/Web Open Font Format (.woff)/BadComic-Regular.woff" id="12_wep5e"]
+[ext_resource type="Script" uid="uid://cnxs6b2sco2sp" path="res://button_texthover.gd" id="14_pfby8"]
+[ext_resource type="AudioStream" uid="uid://i7gvjerypu13" path="res://SFX/Menus/Menu_Open_04.ogg" id="15_jlh77"]
+[ext_resource type="PackedScene" uid="uid://qnx788pta081" path="res://tools/timer.tscn" id="16_pfby8"]
 
 [sub_resource type="Animation" id="Animation_y0gk8"]
 length = 0.001
@@ -97,6 +105,29 @@ _data = {
 &"fade_out": SubResource("Animation_sf11f")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rxf60"]
+shader = ExtResource("9_fr3dv")
+shader_parameter/lod = 2.54000012065
+shader_parameter/mix_percentage = 0.10400000494
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1fllv"]
+texture = ExtResource("11_jlh77")
+texture_margin_left = 50.0
+texture_margin_top = 50.0
+texture_margin_right = 50.0
+texture_margin_bottom = 50.0
+modulate_color = Color(0.04795234, 0.10196347, 0.21915743, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rxf60"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jlh77"]
+texture = ExtResource("11_jlh77")
+texture_margin_left = 50.0
+texture_margin_top = 50.0
+texture_margin_right = 50.0
+texture_margin_bottom = 50.0
+modulate_color = Color(0.047058824, 0.101960786, 0.21960784, 1)
+
 [node name="UI" type="CanvasLayer" unique_id=1511564948]
 script = ExtResource("1_y0gk8")
 
@@ -164,3 +195,133 @@ color = Color(0.3882353, 0.7372549, 0.99215686, 0)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="FadeColor" unique_id=1843123364]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_ofkxr")
+
+[node name="Window" type="Control" parent="." unique_id=189668967]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Window" unique_id=1925155760]
+material = SubResource("ShaderMaterial_rxf60")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Window" unique_id=1639056798]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 300
+theme_override_constants/margin_right = 300
+theme_override_constants/margin_bottom = 300
+
+[node name="Panel" type="Panel" parent="Window/MarginContainer" unique_id=1083725312]
+layout_mode = 2
+theme = ExtResource("10_m2lxi")
+theme_override_styles/panel = SubResource("StyleBoxTexture_1fllv")
+
+[node name="MarginContainer" type="MarginContainer" parent="Window/MarginContainer/Panel" unique_id=1605519855]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Window/MarginContainer/Panel/MarginContainer" unique_id=1474373807]
+layout_mode = 2
+theme_override_constants/separation = -26
+
+[node name="Header" type="RichTextLabel" parent="Window/MarginContainer/Panel/MarginContainer/VBoxContainer" unique_id=1280230278]
+custom_minimum_size = Vector2(0, 76.48)
+clip_contents = false
+layout_mode = 2
+theme_override_constants/shadow_outline_size = 111
+theme_override_constants/outline_size = 25
+theme_override_fonts/normal_font = ExtResource("11_7yb82")
+theme_override_font_sizes/normal_font_size = 58
+bbcode_enabled = true
+text = "[wave]You need to talk to your grandfather!"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Window/MarginContainer/Panel/MarginContainer/VBoxContainer" unique_id=1496873591]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 50
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Window/MarginContainer/Panel/MarginContainer/VBoxContainer/MarginContainer" unique_id=1562255091]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7921569)
+theme_override_constants/outline_size = 13
+theme_override_fonts/normal_font = ExtResource("12_wep5e")
+theme_override_font_sizes/normal_font_size = 42
+text = "Go back to the house and see why he called you! It's rare he ever calls on anyone for help so this must be serious!"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Window/MarginContainer/Panel" unique_id=2096089964 groups=["normal_buttons"]]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -163.0
+offset_top = -60.0
+offset_right = 170.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rxf60")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rxf60")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rxf60")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_rxf60")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rxf60")
+text = "Got it!"
+script = ExtResource("14_pfby8")
+
+[node name="Panel" type="Panel" parent="Window/MarginContainer/Panel/Button" unique_id=1340740030]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -78.5
+offset_right = 170.0
+offset_bottom = 78.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_jlh77")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Window" unique_id=1280885117]
+stream = ExtResource("15_jlh77")
+
+[node name="Timer" parent="." unique_id=560492185 instance=ExtResource("16_pfby8")]
+
+[connection signal="mouse_entered" from="Window/MarginContainer/Panel/Button" to="Window/MarginContainer/Panel/Button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Window/MarginContainer/Panel/Button" to="Window/MarginContainer/Panel/Button" method="_on_mouse_exited"]
+[connection signal="pressed" from="Window/MarginContainer/Panel/Button" to="." method="close_window"]

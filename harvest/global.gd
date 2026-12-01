@@ -28,6 +28,7 @@ var duck_casual := false
 var dog_start := false
 var dog_casual := false
 
+
 var grandpa_start_debrief := false
 var grandpa_casual := false
 var can_travel := false
@@ -35,6 +36,16 @@ var can_travel := false
 var last_player_x : float 
 var last_player_y : float 
 
+var current_planter : int = 0
+var planter_1_reap := false
+var planter_2_reap := false
+var planter_3_reap := false
+var planter_4_reap := false
+
+var planter_1_waiting := false
+var planter_2_waiting := false
+var planter_3_waiting := false
+var planter_4_waiting := false
 ##
 
 var loading_screen = preload("res://loading_screen.tscn")

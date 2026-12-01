@@ -33,6 +33,14 @@ texture_margin_top = 50.0
 texture_margin_right = 50.0
 texture_margin_bottom = 50.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rxf60"]
+texture = ExtResource("1_74rsg")
+texture_margin_left = 50.0
+texture_margin_top = 50.0
+texture_margin_right = 50.0
+texture_margin_bottom = 50.0
+modulate_color = Color(0.047058824, 0.101960786, 0.21960784, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1j5fg"]
 content_margin_left = 50.0
 content_margin_top = 50.0
@@ -103,6 +111,7 @@ Button/styles/focus = SubResource("StyleBoxTexture_74rsg")
 Button/styles/hover = SubResource("StyleBoxTexture_5m7uw")
 Button/styles/normal = SubResource("StyleBoxTexture_vkouy")
 Button/styles/pressed = SubResource("StyleBoxTexture_5m7uw")
+Panel/styles/panel = SubResource("StyleBoxTexture_rxf60")
 TabBar/styles/tab_selected = SubResource("StyleBoxFlat_1j5fg")
 TabBar/styles/tab_unselected = SubResource("StyleBoxFlat_1j5fg")
 TabContainer/font_sizes/font_size = 44
