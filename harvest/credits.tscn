@@ -914,11 +914,13 @@ position = Vector2(5094, 5932)
 stream = ExtResource("29_uyqir")
 volume_db = 24.0
 autoplay = true
+bus = &"Ambience"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1666787549]
 stream = ExtResource("19_hh5ci")
 volume_db = 4.581
 autoplay = true
+bus = &"Music"
 playback_type = 1
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2086700712]

@@ -8,6 +8,11 @@ extends Control
 @onready var watering_can: Node2D = $WateringCan
 @onready var cpu_particles_2d: CPUParticles2D = $WateringCan/CPUParticles2D
 
+@onready var dig_sfx: AudioStreamPlayer2D = $Shovel/dig_sfx
+@onready var seed_sfx: AudioStreamPlayer2D = $Seeds/seed_sfx
+@onready var watering_sfx: AudioStreamPlayer2D = $WateringCan/watering_sfx
+
+
 @onready var target_1: Area2D = $Target_1/Area2D
 @onready var target_2: Area2D = $Target_2/Area2D
 @onready var target_3: Area2D = $Target_3/Area2D
@@ -37,6 +42,7 @@ func _ready() -> void:
 	# digging
 	while actual_count < 4:
 		await shovel_trial((4.0 - actual_count) / 3.0)
+		dig_sfx.play()
 		
 	for target_area in targets:
 		target_area.occupied = false
@@ -82,6 +88,10 @@ func _process(delta: float) -> void:
 	
 	if count_water < 750:
 		if watering:
+			
+			if !watering_sfx.playing:
+				watering_sfx.play()
+			
 			watering_can.global_position = get_global_mouse_position()
 			
 			if Input.is_action_pressed("click"):
@@ -97,6 +107,7 @@ func _process(delta: float) -> void:
 				count_water = 0 
 	else:
 		all_watered.emit()
+		watering_sfx.stop()
 	
 	
 	if can_advance and Input.is_action_just_pressed("enter"):
@@ -207,6 +218,7 @@ func drop_seeds():
 	
 	tween_2.tween_property(seeds_holder, "global_position", Vector2(seeds_holder_x, 775.0), 0.75)
 	await tween_2.finished
+	seed_sfx.play()
 	
 	add_child(seeds)
 	

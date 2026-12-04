@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dkh3gkjiimmk8" path="res://tools/pause_menu.gd" id="1_nya6k"]
 [ext_resource type="Theme" uid="uid://btibvqkkc41uo" path="res://themes/GeneralButtonTheme.tres" id="2_13hoa"]
 [ext_resource type="Shader" uid="uid://bpo1cie3dsbim" path="res://tools/blur.gdshader" id="2_exgn4"]
+[ext_resource type="Shader" uid="uid://cf1sngvt8jj0n" path="res://tools/pause_menu.gdshader" id="3_5pj7p"]
 [ext_resource type="AudioStream" uid="uid://d3r0n75eu1fgn" path="res://SFX/Songs/hold_music.wav" id="5_exgn4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bume2"]
@@ -47,6 +48,33 @@ _data = {
 &"fadein": SubResource("Animation_5pj7p")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i5rko"]
+shader = ExtResource("3_5pj7p")
+shader_parameter/shape_type = 1
+shader_parameter/rect_size = Vector2(300, 200)
+shader_parameter/corner_radius_top_left = 20.0
+shader_parameter/corner_radius_top_right = 20.0
+shader_parameter/corner_radius_bottom_left = 20.0
+shader_parameter/corner_radius_bottom_right = 20.0
+shader_parameter/circle_radius = 100.0
+shader_parameter/outline_enabled = true
+shader_parameter/outline_width = 2.0
+shader_parameter/outline_color = Color(1, 1, 1, 0.8)
+shader_parameter/shadow_enabled = true
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/shadow_offset = Vector2(10, 10)
+shader_parameter/shadow_blur = 15.0
+shader_parameter/edge_softness = 1.0
+shader_parameter/shape_color = Color(0.3, 0.5, 0.9, 1)
+shader_parameter/color_gradient_y = 1.5
+shader_parameter/color_gradient_x = -0.8
+shader_parameter/color_multiplier = 0.9
+shader_parameter/enable_screen_blur = true
+shader_parameter/blur_amount = 3.0
+shader_parameter/blur_samples = 4
+shader_parameter/glass_opacity = 0.2
+shader_parameter/node_size = Vector2(400, 400)
+
 [node name="PauseMenu" type="CanvasLayer" unique_id=411784264]
 process_mode = 3
 layer = 5
@@ -66,6 +94,7 @@ libraries/ = SubResource("AnimationLibrary_kftxt")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=2135639503]
 self_modulate = Color(0.047058824, 0.101960786, 0.21960784, 1)
+material = SubResource("ShaderMaterial_i5rko")
 custom_minimum_size = Vector2(0, 500)
 anchors_preset = 8
 anchor_left = 0.5
@@ -125,6 +154,7 @@ text = "Exit Game?"
 stream = ExtResource("5_exgn4")
 volume_db = 10.841
 pitch_scale = 0.9
+bus = &"Music"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1241518523]
 clip_contents = false

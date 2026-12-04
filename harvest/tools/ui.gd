@@ -71,6 +71,9 @@ func show_window(message: String):
 		"Lack Grandpa":
 			window_header.text = "[wave]You need to talk to your grandfather!"
 			window_text.text = "Go back to the house and see why he called you! It's rare he ever calls on anyone for help so this must be serious!"
+		"Lack Timer":
+			window_header.text = "[wave]Wait until the timer is finished!!"
+			window_text.text = "Hold Q to view timers for each planter. When they're finished, interact again for fresh produce!"
 	await advance
 	window.hide()
 	return

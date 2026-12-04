@@ -121,7 +121,7 @@ modulate = Color(1, 1, 1, 0)
 polygon = PackedVector2Array(8377, 16964, 8, 16913, 5, 6792, 701, 6901, 2309, 6318, 3791, 6774, 4618, 6475, 4637, 6043, 4778, 6033, 4810, 7690, 5416, 7700, 5421, 6061, 5552, 6071, 5566, 6470, 6088, 6259, 7064, 6540, 8402, 6305)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="PlayScene/Borders" unique_id=521666428]
-polygon = PackedVector2Array(-46, 8372, 5, -10, 8361, 29, 8361, 8461, 9609, 8473, 9380, -876, -963, -1003, -1269, 8601)
+polygon = PackedVector2Array(-46, 8372, 5, -10, 8361, 29, 8361, 8461, 10489, 8469, 10362, -1710, -1873, -1625, -1979, 8331)
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="PlayScene/Borders" unique_id=1660256887]
 polygon = PackedVector2Array(4079, -14, 4048, 1187, 4903, 854, 5963, 788, 7317, 779, 7330, 1252, 6660, 1349, 5932, 1380, 5650, 1481, 5494, 1643, 5310, 1778, 5249, 1932, 8373, 1940, 8373, -62)
@@ -595,7 +595,7 @@ position = Vector2(903.9999, 334.00006)
 metadata/_scene_painted = true
 
 [node name="Tree102" parent="PlayScene/Terrain" unique_id=672582849 instance=ExtResource("7_b1qrp")]
-position = Vector2(1239.0001, 152.00006)
+position = Vector2(1281.0001, 4)
 metadata/_scene_painted = true
 
 [node name="Tree103" parent="PlayScene/Terrain" unique_id=679755026 instance=ExtResource("7_b1qrp")]
@@ -691,11 +691,11 @@ position = Vector2(-3018.4272, 330.96655)
 metadata/_scene_painted = true
 
 [node name="Bush" parent="PlayScene/Terrain/Bush21" unique_id=624567341 instance=ExtResource("6_facbu")]
-position = Vector2(-3393.2195, 655.8611)
+position = Vector2(-3419, 600)
 metadata/_scene_painted = true
 
 [node name="Bush2" parent="PlayScene/Terrain/Bush21" unique_id=228199739 instance=ExtResource("6_facbu")]
-position = Vector2(-3034.5107, 655.8611)
+position = Vector2(-3034, 603)
 metadata/_scene_painted = true
 
 [node name="Bush3" parent="PlayScene/Terrain/Bush21" unique_id=1821423057 instance=ExtResource("6_facbu")]
@@ -1296,11 +1296,13 @@ remote_path = NodePath("../../../Camera2D")
 [node name="Horn" type="AudioStreamPlayer2D" parent="PlayScene/Boat" unique_id=1184920677]
 position = Vector2(4479, 12291.957)
 stream = ExtResource("26_rnkwl")
+bus = &"SFX"
 
 [node name="WaterMoving" type="AudioStreamPlayer2D" parent="PlayScene/Boat" unique_id=1982313146]
 position = Vector2(4476, 12037.957)
 stream = ExtResource("27_vke2r")
 volume_db = -50.358
+bus = &"Ambience"
 
 [node name="Credits" type="RichTextLabel" parent="PlayScene/Boat" unique_id=1111838727]
 modulate = Color(1, 1, 1, 0)
@@ -1338,13 +1340,16 @@ metadata/_scene_painted = true
 [node name="Wind" type="AudioStreamPlayer" parent="." unique_id=1936971665]
 stream = ExtResource("30_rm4vd")
 volume_db = 9.336
+bus = &"Ambience"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1233279197]
 stream = ExtResource("31_pjyto")
 volume_db = 6.129
+bus = &"Music"
 playback_type = 1
 
 [node name="OpeningMusic" type="AudioStreamPlayer" parent="." unique_id=1915171922]
 stream = ExtResource("32_sm6fg")
 volume_db = -24.161
+bus = &"Music"
 playback_type = 1

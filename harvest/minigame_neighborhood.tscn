@@ -159,15 +159,19 @@ texture = ExtResource("4_0n14d")
 stream = ExtResource("2_ofmld")
 volume_db = -14.054
 autoplay = true
+bus = &"Music"
 
 [node name="Accept" type="AudioStreamPlayer" parent="." unique_id=828853208]
 stream = ExtResource("3_31avx")
 volume_db = -20.613
+bus = &"SFX"
 
 [node name="Fail" type="AudioStreamPlayer" parent="." unique_id=1717519652]
 stream = ExtResource("4_3llie")
 volume_db = -17.179
+bus = &"SFX"
 
 [node name="Click" type="AudioStreamPlayer" parent="." unique_id=1974540658]
 stream = ExtResource("5_1dllx")
 volume_db = -19.207
+bus = &"SFX"

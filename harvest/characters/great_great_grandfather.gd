@@ -14,7 +14,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		if !Global.grandpa_start_debrief and event.is_action_pressed("enter"):
 			start_conversation()
-			
+		elif Global.grandpa_casual and event.is_action_pressed("enter"):
+			random_convo()
 
 var choice: int = 1
 
@@ -57,8 +58,8 @@ func start_conversation():
 	await speech_bubble.say("...", "")
 	await speech_bubble.say("What? You have seeds already?", "neutral")
 	await speech_bubble.say("WOW!", "positive")
-	await speech_bubble.say("I've never seen seeds quite likes these before.", "neutral")
-	await speech_bubble.say("These might be just the thing to bounce back my garden!", "positive")
+	await speech_bubble.say("I've never seen seeds quite like these before.", "neutral")
+	await speech_bubble.say("This might be just the thing to bounce back my garden!", "positive")
 	await speech_bubble.say("To plant them, walk up to a planter and PRESS ENTER.", "neutral")
 	await speech_bubble.say("[wave]If you need more help, visit the HELP TAB in the PAUSE MENU's SETTINGS.", "neutral")
 	await speech_bubble.say("[shake]I had to find that out the hard way.", "negative")
@@ -77,6 +78,7 @@ func start_conversation():
 	Global.grandpa_casual = true
 	
 func random_convo():
+	snoring.stop()
 	
 	Ui.hide()
 	player.can_move = false
@@ -89,8 +91,8 @@ func random_convo():
 		1: 
 			await speech_bubble.say("You're a gift the ocean has brought to me, sprout.", "positive")
 		2: 
-			await speech_bubble.say("This is a horrid plot, but I'm still reading,", "neutral")
-			await speech_bubble.say("I like the idea of the story, not so much the story itself.", "neutral")
+			await speech_bubble.say("I really hope you can help me.", "neutral")
+			await speech_bubble.say("I've been having a lot of trouble lately.", "neutral")
 		3: 
 			await speech_bubble.say("[shake]What is the main character doing.", "angry")
 	
@@ -106,3 +108,4 @@ func random_convo():
 	player.can_move = true
 	await get_tree().create_timer(1.0).timeout
 	Global.grandpa_casual = true
+	snoring.play()

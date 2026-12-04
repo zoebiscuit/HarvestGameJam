@@ -33,6 +33,10 @@ func _ready() -> void:
 			for trials in option.count: # for every produce there is one trial
 				await trial(speed)
 				await drop_graded
+				
+				await trial(speed)
+				await drop_graded
+				
 				speed = max(speed - 0.1, 0.6)
 				
 				option.count -= 1

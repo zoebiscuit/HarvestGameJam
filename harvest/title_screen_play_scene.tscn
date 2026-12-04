@@ -372,10 +372,12 @@ remote_path = NodePath("../../Camera2D")
 [node name="Horn" type="AudioStreamPlayer2D" parent="PlayScene/Boat" unique_id=1184920677]
 position = Vector2(4479, 12291.957)
 stream = ExtResource("5_5vcfc")
+bus = &"SFX"
 
 [node name="WaterMoving" type="AudioStreamPlayer2D" parent="PlayScene/Boat" unique_id=1982313146]
 position = Vector2(4476, 12037.957)
 stream = ExtResource("6_3xpm4")
+bus = &"Ambience"
 
 [node name="Credits" type="RichTextLabel" parent="PlayScene/Boat" unique_id=1111838727]
 modulate = Color(1, 1, 1, 0)
@@ -402,10 +404,12 @@ position = Vector2(3206, 11846)
 [node name="Wind" type="AudioStreamPlayer" parent="." unique_id=1936971665]
 stream = ExtResource("9_al14k")
 volume_db = 6.525
+bus = &"Ambience"
 
 [node name="OpeningMusic" type="AudioStreamPlayer" parent="." unique_id=1915171922]
 stream = ExtResource("10_6pd66")
 volume_db = -14.126
+bus = &"Music"
 playback_type = 1
 
 [connection signal="start" from="PlayScene/Boat/TitleScreen" to="PlayScene" method="_on_title_screen_start"]

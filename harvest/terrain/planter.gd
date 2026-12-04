@@ -26,6 +26,7 @@ func _process(delta: float) -> void:
 			
 			if Global.get(prop_name_waiting):
 				no_access.play()
+				await Ui.show_window("Lack Timer")
 				return
 			
 			elif Global.get(prop_name):

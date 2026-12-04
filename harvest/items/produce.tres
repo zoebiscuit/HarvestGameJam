@@ -8,5 +8,4 @@ atlas = ExtResource("1_ylmaf")
 region = Rect2(0, 0, 280, 280)
 script = ExtResource("2_rxh4s")
 name = "Produce"
-count = 16
 metadata/_custom_type_script = "uid://5g0trtfgfiyl"

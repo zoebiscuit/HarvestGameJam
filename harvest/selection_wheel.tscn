@@ -72,16 +72,20 @@ texture = ExtResource("4_1b50i")
 
 [node name="HighlightSFX" type="AudioStreamPlayer" parent="." unique_id=1937458405]
 stream = ExtResource("5_v5lg8")
+bus = &"SFX"
 
 [node name="PopupSFX" type="AudioStreamPlayer" parent="." unique_id=1853443768]
 stream = ExtResource("6_4l438")
+bus = &"SFX"
 playback_type = 1
 
 [node name="CloseSFX" type="AudioStreamPlayer" parent="." unique_id=602691674]
 stream = ExtResource("7_pt43d")
+bus = &"SFX"
 playback_type = 1
 
 [node name="NewSelectSFX" type="AudioStreamPlayer" parent="." unique_id=781399935]
 stream = ExtResource("8_pt43d")
 volume_db = -4.634
+bus = &"SFX"
 playback_type = 1

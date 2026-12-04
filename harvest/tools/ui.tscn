@@ -197,7 +197,6 @@ root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_ofkxr")
 
 [node name="Window" type="Control" parent="." unique_id=189668967]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -256,7 +255,7 @@ theme_override_constants/outline_size = 25
 theme_override_fonts/normal_font = ExtResource("11_7yb82")
 theme_override_font_sizes/normal_font_size = 58
 bbcode_enabled = true
-text = "[wave]You need to talk to your grandfather!"
+text = "[wave]Wait until the timer is finished!!"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -275,7 +274,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7921569)
 theme_override_constants/outline_size = 13
 theme_override_fonts/normal_font = ExtResource("12_wep5e")
 theme_override_font_sizes/normal_font_size = 42
-text = "Go back to the house and see why he called you! It's rare he ever calls on anyone for help so this must be serious!"
+text = "Hold Q to view timers for each planter. When they're finished, interact again for fresh produce!"
 scroll_active = false
 horizontal_alignment = 1
 
@@ -319,8 +318,16 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_jlh77")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Window" unique_id=1280885117]
 stream = ExtResource("15_jlh77")
+bus = &"SFX"
 
 [node name="Timer" parent="." unique_id=560492185 instance=ExtResource("16_pfby8")]
+
+[node name="Guide" type="Control" parent="." unique_id=1208506605]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [connection signal="mouse_entered" from="Window/MarginContainer/Panel/Button" to="Window/MarginContainer/Panel/Button" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Window/MarginContainer/Panel/Button" to="Window/MarginContainer/Panel/Button" method="_on_mouse_exited"]

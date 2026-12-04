@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://brte2gp1vr7fx"]
+
+[ext_resource type="Script" uid="uid://lp4347ru5xkh" path="res://tools/text_box.gd" id="1_i5rko"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i5rko"]
+bg_color = Color(0.23921569, 0.03529412, 0.16470589, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.5175141, 0.19429898, 0.05799339, 1)
+border_blend = true
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[node name="TextBox" type="Control" unique_id=300488393]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i5rko")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1103176638]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="." unique_id=954514629]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 105.0
+offset_top = -306.0
+offset_right = 879.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5rko")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=736391334]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -39.5
+offset_bottom = 39.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 70
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 70
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=1436751411]
+layout_mode = 2
+
+[node name="Header" type="RichTextLabel" parent="Panel/MarginContainer/VBoxContainer" unique_id=1271351102]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = "Header"
+vertical_alignment = 1
+
+[node name="Body" type="RichTextLabel" parent="Panel/MarginContainer/VBoxContainer" unique_id=545667141]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 39
+bbcode_enabled = true
+text = "watering_sfx.play()watering_sfx.play()watering_sfx.play()watering_sfx.play()"
+
+[node name="Control" type="Control" parent="Panel" unique_id=432697765]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Panel/Control" unique_id=150063274]

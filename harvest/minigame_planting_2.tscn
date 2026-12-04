@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://bxth7iueuvla1" path="res://minigame_planting_2.gd" id="1_78rse"]
 [ext_resource type="PackedScene" uid="uid://15wiavieedci" path="res://minigames/shovel.tscn" id="2_ngjnx"]
 [ext_resource type="PackedScene" uid="uid://0sjjnpigq6v" path="res://minigames/target.tscn" id="3_ngjnx"]
+[ext_resource type="AudioStream" uid="uid://0qfet25jnxc2" path="res://SFX/dig_hole.ogg" id="3_o07ea"]
 [ext_resource type="Texture2D" uid="uid://dlk51ot6kso11" path="res://img/inventory.png" id="4_smhux"]
+[ext_resource type="AudioStream" uid="uid://2qul6q5djwdf" path="res://SFX/seeds_plant.ogg" id="5_h6334"]
 [ext_resource type="AudioStream" uid="uid://hbfjf8fagcm7" path="res://SFX/731612__seth_makes_sounds__almostsummer.ogg" id="5_us6ps"]
+[ext_resource type="AudioStream" uid="uid://clq1n6436mj43" path="res://SFX/watering_can.ogg" id="8_wncsb"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_us6ps"]
 load_path = "res://.godot/imported/inventory.png-0c0aacd32ac75eaed9f547d8754b92db.ctex"
@@ -58,6 +61,10 @@ grow_vertical = 2
 visible = false
 position = Vector2(1724, 774)
 
+[node name="dig_sfx" type="AudioStreamPlayer2D" parent="Shovel" unique_id=238195484]
+stream = ExtResource("3_o07ea")
+bus = &"SFX"
+
 [node name="Target_1" parent="." unique_id=1408938773 instance=ExtResource("3_ngjnx")]
 position = Vector2(266, 978)
 
@@ -80,9 +87,15 @@ texture = SubResource("AtlasTexture_x4jty")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Seeds/Area2D" unique_id=141917090]
 shape = SubResource("CapsuleShape2D_us6ps")
 
+[node name="seed_sfx" type="AudioStreamPlayer2D" parent="Seeds" unique_id=1203760232]
+position = Vector2(-600, -304)
+stream = ExtResource("5_h6334")
+bus = &"SFX"
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1724132510]
 stream = ExtResource("5_us6ps")
 autoplay = true
+bus = &"Music"
 
 [node name="WateringCan" type="Node2D" parent="." unique_id=1357550123]
 position = Vector2(600, 304)
@@ -110,3 +123,9 @@ initial_velocity_max = 180.0
 scale_amount_min = 10.0
 scale_amount_max = 13.0
 scale_amount_curve = SubResource("Curve_i7avt")
+
+[node name="watering_sfx" type="AudioStreamPlayer2D" parent="WateringCan" unique_id=2121500104]
+position = Vector2(-600, -304)
+stream = ExtResource("8_wncsb")
+bus = &"SFX"
+metadata/_edit_group_ = true

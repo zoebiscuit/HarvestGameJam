@@ -968,8 +968,10 @@ debug_color = Color(0.72221476, 0.2476643, 1, 0.41960785)
 [node name="Wind" type="AudioStreamPlayer" parent="." unique_id=1936971665]
 stream = ExtResource("25_kviaf")
 volume_db = 6.525
+bus = &"Ambience"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1233279197]
 stream = ExtResource("17_qgjcy")
 volume_db = -7.433
+bus = &"Music"
 playback_type = 1

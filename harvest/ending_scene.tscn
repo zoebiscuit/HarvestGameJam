@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://2pppk70o3ak4"]
+
+[ext_resource type="PackedScene" uid="uid://brte2gp1vr7fx" path="res://tools/text_box.tscn" id="1_wo5jl"]
+
+[node name="EndingScene" type="Control" unique_id=131253925]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1636845961]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextBox" parent="." unique_id=300488393 instance=ExtResource("1_wo5jl")]
+layout_mode = 1

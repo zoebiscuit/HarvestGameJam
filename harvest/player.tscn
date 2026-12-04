@@ -168,15 +168,19 @@ offset = Vector2(-1.3333334, -205.33334)
 [node name="Footstep1" type="AudioStreamPlayer2D" parent="." unique_id=1159033846]
 position = Vector2(-21, -151)
 stream = ExtResource("2_i3pqv")
+bus = &"SFX"
 
 [node name="Footstep2" type="AudioStreamPlayer2D" parent="." unique_id=1761084718]
 position = Vector2(24, -150)
 stream = ExtResource("3_hqtel")
+bus = &"SFX"
 
 [node name="Footstep3" type="AudioStreamPlayer2D" parent="." unique_id=1205158492]
 position = Vector2(24, -150)
 stream = ExtResource("4_sweqy")
+bus = &"SFX"
 
 [node name="Footstep4" type="AudioStreamPlayer2D" parent="." unique_id=1457415222]
 position = Vector2(24, -150)
 stream = ExtResource("5_2hs0m")
+bus = &"SFX"
