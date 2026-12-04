@@ -5,6 +5,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0cw7c"]
 size = Vector2(163, 80)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a1nit"]
+load_path = "res://.godot/imported/farm-ground.png-1e9e3eea90dcae00a80c7247eab44ac1.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cy6s0"]
+atlas = SubResource("CompressedTexture2D_a1nit")
+region = Rect2(0, 560, 560, 280)
+
 [node name="Node2D" type="Node2D" unique_id=421482859]
 script = ExtResource("1_a1nit")
 
@@ -16,16 +23,9 @@ script = ExtResource("1_a1nit")
 position = Vector2(-1.5, 0)
 shape = SubResource("RectangleShape2D_0cw7c")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=577561936]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -84.0
-offset_top = -39.5
-offset_right = 79.0
-offset_bottom = 39.5
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.41568628, 0.9372549, 0.3647059, 1)
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1589641944]
+offset_left = -282.0
+offset_top = -137.0
+offset_right = 278.0
+offset_bottom = 143.0
+texture = SubResource("AtlasTexture_cy6s0")

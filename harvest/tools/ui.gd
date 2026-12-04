@@ -11,7 +11,7 @@ extends CanvasLayer
 @onready var support_bar = $SupportBar
 @onready var confidence_bar = $ConfidenceBar
 
-var support : float = 0.0
+@export var support : float = 0.0
 var confidence : float = 100.0
 
 var currently_teleporting : bool = false
@@ -30,6 +30,34 @@ func _process(delta: float) -> void:
 	confidence_bar.value = confidence
 	support_bar.value = support
 	
+	if support_bar.value == 100:
+		$SupportBar.hide()
+		$Icon.hide()
+		$Icon2.hide()
+		$ConfidenceBar.hide()
+		
+		item_menu.can_open = false
+		support = 99.0
+		
+		fade_animation.play("fade_in")
+		await fade_animation.animation_finished
+		
+		Global.next_scene = "res://win_screen.tscn"
+		get_tree().change_scene_to_packed(Global.loading_screen)
+		
+	elif confidence_bar.value == 0.0:
+		confidence = 1
+		$SupportBar.hide()
+		$Icon.hide()
+		$Icon2.hide()
+		$ConfidenceBar.hide()
+		item_menu.can_open = false
+		
+		fade_animation.play("fade_in")
+		await fade_animation.animation_finished
+		
+		Global.next_scene = "res://lose_screen.tscn"
+		get_tree().change_scene_to_packed(Global.loading_screen)
 	
 func lose_confidence(amount : float):
 	confidence -= amount

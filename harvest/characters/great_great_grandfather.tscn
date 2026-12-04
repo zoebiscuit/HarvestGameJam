@@ -17,6 +17,7 @@ scale = Vector2(0.6, 0.6)
 script = ExtResource("1_u6rx4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1882209439]
+use_parent_material = true
 texture = ExtResource("2_aoh68")
 
 [node name="SpeechBubble" parent="." unique_id=120089912 instance=ExtResource("3_fqm1p")]

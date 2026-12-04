@@ -7,16 +7,16 @@ signal advance
 
 func _ready() -> void:
 	hide()
-	await talk("Jimmy", "Want free money???")
-	await talk("Tom", "[shake]No.")
+	#await talk("Jimmy", "Want free money???")
+	#await talk("Tom", "[shake]No.")
 
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("enter"): advance.emit()
 
-func talk(name: String, message: String, align="right"):
+func talk(name: String, message: String, align="left"):
 	
-	if align == "right": panel.position = Vector2(250.0, 774.0)
+	if align == "right": panel.position = Vector2(1065.0, 774.0)
 	elif align == "left": panel.position = Vector2(117.0, 774.0)
 	
 	show()

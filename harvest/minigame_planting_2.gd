@@ -89,25 +89,28 @@ func _process(delta: float) -> void:
 	if count_water < 750:
 		if watering:
 			
-			if !watering_sfx.playing:
-				watering_sfx.play()
+			
 			
 			watering_can.global_position = get_global_mouse_position()
 			
 			if Input.is_action_pressed("click"):
+				if !watering_sfx.playing:
+					watering_sfx.play()
+					
 				await watering_animation("in")
 				cpu_particles_2d.emitting = true
 				
 				count_water += 1
 				
 			elif Input.is_action_just_released("click"):
+				watering_sfx.stop()
 				await watering_animation("out")
 				cpu_particles_2d.emitting = false
 				
 				count_water = 0 
 	else:
 		all_watered.emit()
-		watering_sfx.stop()
+		
 	
 	
 	if can_advance and Input.is_action_just_pressed("enter"):

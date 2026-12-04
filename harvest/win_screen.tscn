@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://c16mlndtw7uyr"]
+
+[ext_resource type="FontFile" uid="uid://dk6ggj11oqke3" path="res://font/BadComic_Font_0_98/OpenType (.otf)/BadComic-Regular.otf" id="1_5hoe6"]
+[ext_resource type="Script" uid="uid://c32x866rhsxff" path="res://win_screen.gd" id="1_g6jvr"]
+[ext_resource type="FontFile" uid="uid://d1mec3qmuoe66" path="res://font/BadComic_Font_0_98/Web Open Font Format (.woff)/BadComic-Regular.woff2" id="2_g6jvr"]
+[ext_resource type="Script" uid="uid://cnxs6b2sco2sp" path="res://button_texthover.gd" id="3_4kgk1"]
+[ext_resource type="PackedScene" uid="uid://dnm76ukumfqxd" path="res://characters_town/bears.tscn" id="4_ufkpf"]
+[ext_resource type="PackedScene" uid="uid://d2xyirrmqltbu" path="res://characters_town/crab_sunbathing.tscn" id="5_7t713"]
+[ext_resource type="PackedScene" uid="uid://dx8lfmaxdhoyp" path="res://characters_town/shop_duck.tscn" id="6_l471v"]
+[ext_resource type="PackedScene" uid="uid://ia7b8gjawlki" path="res://characters/great_great_grandfather.tscn" id="7_idp7t"]
+[ext_resource type="AudioStream" uid="uid://de2bdsod6g2sw" path="res://SFX/730217__seth_makes_sounds__guitar-beat-thing.ogg" id="9_4kgk1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y0ktu"]
+
+[sub_resource type="Shader" id="Shader_5hoe6"]
+code = "shader_type canvas_item;
+
+uniform float bob_height : hint_range(0.0, 30.0) = 6.0;
+uniform float bob_speed : hint_range(0.0, 10.0) = 2.5;
+uniform float tilt_amount : hint_range(0.0, 20.0) = 5.0;
+
+void vertex() {
+	float wave = sin(TIME * bob_speed);
+	float sway = cos(TIME * bob_speed * 0.7);
+	
+	// Vertical hover
+	VERTEX.y += wave * bob_height;
+	
+	// Perspective tilt: push corners inward/outward based on UV coordinates
+	// (UV.x - 0.5) is negative on the left, positive on the right
+	// (UV.y - 0.5) is negative at the top, positive at the bottom
+	VERTEX.x += (UV.y - 0.5) * sway * tilt_amount;
+	VERTEX.y += (UV.x - 0.5) * wave * (tilt_amount * 0.5);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5hoe6"]
+shader = SubResource("Shader_5hoe6")
+shader_parameter/bob_height = 6.5970003133575
+shader_parameter/bob_speed = 6.4130003046175
+shader_parameter/tilt_amount = 9.130000433675
+
+[sub_resource type="Animation" id="Animation_4kgk1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ufkpf"]
+resource_name = "fade"
+length = 0.6666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7t713"]
+_data = {
+&"RESET": SubResource("Animation_4kgk1"),
+&"fade": SubResource("Animation_ufkpf")
+}
+
+[node name="WinScreen" type="Control" unique_id=2119885505]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_g6jvr")
+
+[node name="Title" type="RichTextLabel" parent="." unique_id=319476103]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -465.5
+offset_top = -387.0
+offset_right = 465.5
+offset_bottom = 262.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.17455706, 0.5513576, 0.5568505, 1)
+theme_override_colors/font_shadow_color = Color(0.4386656, 0.72087115, 0.90503, 1)
+theme_override_constants/shadow_outline_size = 52
+theme_override_constants/shadow_offset_x = 7
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 26
+theme_override_fonts/normal_font = ExtResource("1_5hoe6")
+theme_override_font_sizes/normal_font_size = 151
+bbcode_enabled = true
+text = "[wave]You have community support!"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1019031044]
+layout_mode = 0
+offset_left = 465.0
+offset_top = 671.0
+offset_right = 1465.0
+offset_bottom = 990.917
+alignment = 1
+
+[node name="Start" type="Button" parent="VBoxContainer" unique_id=1877524232 groups=["normal_buttons"]]
+custom_minimum_size = Vector2(1000, 100)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.970393, 0.9703931, 0.970393, 1)
+theme_override_colors/font_outline_color = Color(0.09411765, 0.4627451, 0.47843137, 1)
+theme_override_constants/outline_size = 17
+theme_override_fonts/font = ExtResource("2_g6jvr")
+theme_override_font_sizes/font_size = 61
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y0ktu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_y0ktu")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_y0ktu")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_y0ktu")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_y0ktu")
+text = "Confront the Mayor"
+script = ExtResource("3_4kgk1")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1476318079]
+modulate = Color(1, 1, 1, 0)
+
+[node name="StaticBody2D" parent="Node2D" unique_id=1456549239 instance=ExtResource("4_ufkpf")]
+material = SubResource("ShaderMaterial_5hoe6")
+position = Vector2(336.99997, 274)
+scale = Vector2(0.41526955, 0.41526955)
+script = null
+
+[node name="StaticBody2D2" parent="Node2D" unique_id=2065588866 instance=ExtResource("5_7t713")]
+material = SubResource("ShaderMaterial_5hoe6")
+position = Vector2(367.99997, 791.99994)
+scale = Vector2(0.46936658, 0.46936658)
+script = null
+
+[node name="StaticBody2D3" parent="Node2D" unique_id=550978077 instance=ExtResource("6_l471v")]
+material = SubResource("ShaderMaterial_5hoe6")
+position = Vector2(1587, 298)
+script = null
+
+[node name="GreatGreatGrandfather" parent="Node2D" unique_id=1421916504 instance=ExtResource("7_idp7t")]
+material = SubResource("ShaderMaterial_5hoe6")
+position = Vector2(1541, 773)
+script = null
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D" unique_id=1898978254]
+libraries/ = SubResource("AnimationLibrary_7t713")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=110091256]
+stream = ExtResource("9_4kgk1")
+autoplay = true
+bus = &"Music"
+
+[connection signal="mouse_entered" from="VBoxContainer/Start" to="VBoxContainer/Start" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Start" to="VBoxContainer/Start" method="_on_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]

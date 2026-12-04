@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://15wiavieedci"]
 
+[ext_resource type="Texture2D" uid="uid://b8xmr2f4ut34b" path="res://img/shovel.png" id="1_w6xim"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7pkkf"]
 size = Vector2(142, 80)
 
 [node name="Shovel" type="Node2D" unique_id=225515253]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=494646970]
+position = Vector2(6, -74)
+texture = ExtResource("1_w6xim")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=399485408]
 
@@ -14,6 +18,7 @@ position = Vector2(1, 129)
 shape = SubResource("RectangleShape2D_7pkkf")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=263774895]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

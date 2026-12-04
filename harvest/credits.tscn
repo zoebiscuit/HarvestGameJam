@@ -924,4 +924,4 @@ bus = &"Music"
 playback_type = 1
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2086700712]
-color = Color(0.53077626, 0.2615719, 0.33337605, 1)
+color = Color(0.53354836, 0.14071867, 0.15530834, 1)

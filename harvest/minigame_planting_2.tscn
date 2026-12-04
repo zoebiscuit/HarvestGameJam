@@ -4,7 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://15wiavieedci" path="res://minigames/shovel.tscn" id="2_ngjnx"]
 [ext_resource type="PackedScene" uid="uid://0sjjnpigq6v" path="res://minigames/target.tscn" id="3_ngjnx"]
 [ext_resource type="AudioStream" uid="uid://0qfet25jnxc2" path="res://SFX/dig_hole.ogg" id="3_o07ea"]
+[ext_resource type="PackedScene" uid="uid://huiixuyd4cne" path="res://terrain/tree.tscn" id="3_wncsb"]
 [ext_resource type="Texture2D" uid="uid://dlk51ot6kso11" path="res://img/inventory.png" id="4_smhux"]
+[ext_resource type="Texture2D" uid="uid://6gadtsiq8odl" path="res://img/farming-bg.png" id="4_t7et0"]
 [ext_resource type="AudioStream" uid="uid://2qul6q5djwdf" path="res://SFX/seeds_plant.ogg" id="5_h6334"]
 [ext_resource type="AudioStream" uid="uid://hbfjf8fagcm7" path="res://SFX/731612__seth_makes_sounds__almostsummer.ogg" id="5_us6ps"]
 [ext_resource type="AudioStream" uid="uid://clq1n6436mj43" path="res://SFX/watering_can.ogg" id="8_wncsb"]
@@ -49,6 +51,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_78rse")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1724132510]
+stream = ExtResource("5_us6ps")
+autoplay = true
+bus = &"Music"
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=874095773]
 layout_mode = 1
 anchors_preset = 15
@@ -56,14 +63,31 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.52156866, 0.8509804, 0.30980393, 1)
 
-[node name="Shovel" parent="." unique_id=225515253 instance=ExtResource("2_ngjnx")]
-visible = false
-position = Vector2(1724, 774)
+[node name="Trees" type="Node2D" parent="." unique_id=1036297926]
 
-[node name="dig_sfx" type="AudioStreamPlayer2D" parent="Shovel" unique_id=238195484]
-stream = ExtResource("3_o07ea")
-bus = &"SFX"
+[node name="Tree2" parent="Trees" unique_id=1882930009 instance=ExtResource("3_wncsb")]
+position = Vector2(881, 376)
+scale = Vector2(1.8205168, 1.8205168)
+
+[node name="Tree4" parent="Trees" unique_id=1668757032 instance=ExtResource("3_wncsb")]
+position = Vector2(1749, 438)
+scale = Vector2(1.8205168, 1.8205168)
+
+[node name="Tree" parent="Trees" unique_id=320295756 instance=ExtResource("3_wncsb")]
+position = Vector2(257, 498)
+scale = Vector2(2.1302512, 2.1302512)
+
+[node name="Tree3" parent="Trees" unique_id=1045527533 instance=ExtResource("3_wncsb")]
+position = Vector2(1393, 477)
+scale = Vector2(2.1302512, 2.1302512)
+
+[node name="BG" type="TextureRect" parent="." unique_id=753637083]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("4_t7et0")
 
 [node name="Target_1" parent="." unique_id=1408938773 instance=ExtResource("3_ngjnx")]
 position = Vector2(266, 978)
@@ -92,13 +116,9 @@ position = Vector2(-600, -304)
 stream = ExtResource("5_h6334")
 bus = &"SFX"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1724132510]
-stream = ExtResource("5_us6ps")
-autoplay = true
-bus = &"Music"
-
 [node name="WateringCan" type="Node2D" parent="." unique_id=1357550123]
 position = Vector2(600, 304)
+scale = Vector2(1.5663228, 1.5663228)
 
 [node name="Sprite2D" type="Sprite2D" parent="WateringCan" unique_id=1158020736]
 texture = SubResource("AtlasTexture_ngjnx")
@@ -127,5 +147,13 @@ scale_amount_curve = SubResource("Curve_i7avt")
 [node name="watering_sfx" type="AudioStreamPlayer2D" parent="WateringCan" unique_id=2121500104]
 position = Vector2(-600, -304)
 stream = ExtResource("8_wncsb")
+volume_db = 22.174
 bus = &"SFX"
-metadata/_edit_group_ = true
+
+[node name="Shovel" parent="." unique_id=225515253 instance=ExtResource("2_ngjnx")]
+visible = false
+position = Vector2(1724, 774)
+
+[node name="dig_sfx" type="AudioStreamPlayer2D" parent="Shovel" unique_id=238195484]
+stream = ExtResource("3_o07ea")
+bus = &"SFX"

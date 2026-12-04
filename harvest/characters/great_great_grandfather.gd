@@ -60,9 +60,8 @@ func start_conversation():
 	await speech_bubble.say("WOW!", "positive")
 	await speech_bubble.say("I've never seen seeds quite like these before.", "neutral")
 	await speech_bubble.say("This might be just the thing to bounce back my garden!", "positive")
-	await speech_bubble.say("To plant them, walk up to a planter and PRESS ENTER.", "neutral")
+	await speech_bubble.say("To plant them, walk up to a planter and[wave] PRESS ENTER.", "neutral")
 	await speech_bubble.say("[wave]If you need more help, visit the HELP TAB in the PAUSE MENU's SETTINGS.", "neutral")
-	await speech_bubble.say("[shake]I had to find that out the hard way.", "negative")
 	
 	
 	player.can_move = true
@@ -91,10 +90,10 @@ func random_convo():
 		1: 
 			await speech_bubble.say("You're a gift the ocean has brought to me, sprout.", "positive")
 		2: 
-			await speech_bubble.say("I really hope you can help me.", "neutral")
+			await speech_bubble.say("I really hope you can help me.", "positive")
 			await speech_bubble.say("I've been having a lot of trouble lately.", "neutral")
 		3: 
-			await speech_bubble.say("[shake]What is the main character doing.", "angry")
+			await speech_bubble.say("I sleepy.", "neutral")
 	
 	remote.update_position = false
 	player_remote.update_position = true

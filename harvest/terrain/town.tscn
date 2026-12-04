@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://dx8lfmaxdhoyp" path="res://characters_town/shop_duck.tscn" id="19_e6scs"]
 [ext_resource type="PackedScene" uid="uid://d2xyirrmqltbu" path="res://characters_town/crab_sunbathing.tscn" id="20_5bdsr"]
 [ext_resource type="PackedScene" uid="uid://ccd3kp6pjpb18" path="res://characters_town/dog.tscn" id="21_e6scs"]
+[ext_resource type="PackedScene" uid="uid://c7exucswlve4q" path="res://kid_duck.tscn" id="22_5bdsr"]
 [ext_resource type="AudioStream" uid="uid://dtqgf6cj5eq4e" path="res://SFX/Foley/leaves_wind.wav" id="25_kviaf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rxf60"]
@@ -946,6 +947,18 @@ remote = NodePath("RemoteTransform2D")
 camera = NodePath("../../../Camera2D")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="PlayScene/Characters/dog" unique_id=596734665]
+position = Vector2(92.56, -100)
+remote_path = NodePath("../../../Camera2D")
+
+[node name="kid_duck" parent="PlayScene/Characters" unique_id=2089990639 node_paths=PackedStringArray("player", "player_remote", "remote", "camera") instance=ExtResource("22_5bdsr")]
+position = Vector2(8096, 1905.0001)
+scale = Vector2(0.76467663, 0.76467663)
+player = NodePath("../../Player")
+player_remote = NodePath("../../Player/RemoteTransform2D")
+remote = NodePath("RemoteTransform2D")
+camera = NodePath("../../../Camera2D")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="PlayScene/Characters/kid_duck" unique_id=311611714]
 position = Vector2(92.56, -100)
 remote_path = NodePath("../../../Camera2D")
 
