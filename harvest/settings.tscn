@@ -201,6 +201,6 @@ When you start, you must talk to your [b]Grandfather[/b]. Afterwards, you can [c
 
 To plant, walk up to a [b]planter[/b] and simply press [b][color=orange]Enter / Space[/color][/b]. You will do minigames where you must [b][color=orange]click and hold[/color][/b] to complete them.
 
-Afterwards, you must wait [b]2 minutes[/b] for completion (viewable"
+Afterwards, you must wait [b]2 minutes[/b] for completion"
 
 [connection signal="toggled" from="Settings/TabContainer/Settings/Control/CheckBox" to="Settings/TabContainer/Settings/Control/CheckBox" method="_on_toggled"]
