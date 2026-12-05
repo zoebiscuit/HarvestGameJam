@@ -962,7 +962,7 @@ bus = &"Ambience"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1666787549]
 stream = ExtResource("19_hh5ci")
-volume_db = 4.581
+volume_db = -3.486
 autoplay = true
 bus = &"Music"
 playback_type = 1

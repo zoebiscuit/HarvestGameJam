@@ -11,7 +11,8 @@ func _ready() -> void:
 	await boat.animation_finished
 	animation_player.play("close")
 	
-	await get_tree().create_timer(2.0).timeout
+	
+	await get_tree().create_timer(7.0).timeout
 	get_tree().quit()
 	
 

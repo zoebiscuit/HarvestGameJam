@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c6v1yeqlk3it" path="res://ending_scene.gd" id="1_4l4mv"]
 [ext_resource type="PackedScene" uid="uid://brte2gp1vr7fx" path="res://tools/text_box.tscn" id="1_wo5jl"]
 [ext_resource type="Texture2D" uid="uid://bl03s5rilg3ao" path="res://img/final_ART.png" id="2_ayyxh"]
+[ext_resource type="AudioStream" uid="uid://de2bdsod6g2sw" path="res://SFX/730217__seth_makes_sounds__guitar-beat-thing.ogg" id="4_1jnvm"]
 
 [sub_resource type="Animation" id="Animation_1jnvm"]
 length = 0.001
@@ -71,3 +72,7 @@ libraries/ = SubResource("AnimationLibrary_1oa7e")
 
 [node name="TextBox" parent="." unique_id=300488393 instance=ExtResource("1_wo5jl")]
 layout_mode = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2032753167]
+stream = ExtResource("4_1jnvm")
+autoplay = true
