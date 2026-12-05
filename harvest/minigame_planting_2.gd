@@ -41,7 +41,7 @@ func _ready() -> void:
 	
 	# digging
 	while actual_count < 4:
-		await shovel_trial((4.0 - actual_count) / 3.0)
+		await shovel_trial(max((4.0 - actual_count) / 3.0, 1.0))
 		dig_sfx.play()
 		
 	for target_area in targets:
