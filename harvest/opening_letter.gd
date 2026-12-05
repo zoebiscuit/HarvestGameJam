@@ -26,12 +26,6 @@ func _on_texture_button_pressed() -> void:
 	
 
 func _on_start_pressed() -> void:
-	Ui.support_bar.hide()
-	Ui.icon.hide()
-	Ui.icon_2.hide()
-	Ui.confidence_bar.hide()
-	Ui.item_menu.can_open = false
-	
 	Ui.fade_animation.play("fade_in")
 	await Ui.fade_animation.animation_finished
 	

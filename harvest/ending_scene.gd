@@ -15,7 +15,7 @@ func _ready() -> void:
 	
 	await b.talk("?", "No.", "right")
 	await b.talk("You", "Who said that?")
-	await b.talk("?", "...")
+	await b.talk("You", "...")
 	await b.talk("You", "...Anywho,")
 	
 	await end_pic()

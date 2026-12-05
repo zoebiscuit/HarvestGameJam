@@ -86,7 +86,7 @@ var count_water : int = 0
 
 func _process(delta: float) -> void:
 	
-	if count_water < 750:
+	if count_water < 450:
 		if watering:
 			
 			

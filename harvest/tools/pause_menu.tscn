@@ -4,8 +4,10 @@
 [ext_resource type="Script" uid="uid://dkh3gkjiimmk8" path="res://tools/pause_menu.gd" id="1_nya6k"]
 [ext_resource type="Theme" uid="uid://btibvqkkc41uo" path="res://themes/GeneralButtonTheme.tres" id="2_13hoa"]
 [ext_resource type="Shader" uid="uid://bpo1cie3dsbim" path="res://tools/blur.gdshader" id="2_exgn4"]
+[ext_resource type="Texture2D" uid="uid://cgqoxwfv23bt7" path="res://img/normal.png" id="2_kftxt"]
 [ext_resource type="Shader" uid="uid://cf1sngvt8jj0n" path="res://tools/pause_menu.gdshader" id="3_5pj7p"]
 [ext_resource type="AudioStream" uid="uid://d3r0n75eu1fgn" path="res://SFX/Songs/hold_music.wav" id="5_exgn4"]
+[ext_resource type="FontFile" uid="uid://cugn4yssf4ect" path="res://font/BadComic_Font_0_98/OpenType (.otf)/BadComic-Italic.otf" id="8_bume2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bume2"]
 shader = ExtResource("2_exgn4")
@@ -61,24 +63,33 @@ shader_parameter/outline_enabled = true
 shader_parameter/outline_width = 2.0
 shader_parameter/outline_color = Color(1, 1, 1, 0.8)
 shader_parameter/shadow_enabled = true
-shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/shadow_color = Color(0, 0.63529414, 0, 0.5019608)
 shader_parameter/shadow_offset = Vector2(10, 10)
 shader_parameter/shadow_blur = 15.0
 shader_parameter/edge_softness = 1.0
-shader_parameter/shape_color = Color(0.3, 0.5, 0.9, 1)
+shader_parameter/shape_color = Color(0.3019608, 0.81960785, 0.49803922, 1)
 shader_parameter/color_gradient_y = 1.5
 shader_parameter/color_gradient_x = -0.8
-shader_parameter/color_multiplier = 0.9
+shader_parameter/color_multiplier = 2.0
 shader_parameter/enable_screen_blur = true
-shader_parameter/blur_amount = 3.0
-shader_parameter/blur_samples = 4
-shader_parameter/glass_opacity = 0.2
+shader_parameter/blur_amount = 10.0
+shader_parameter/blur_samples = 8
+shader_parameter/glass_opacity = 0.414000019665
 shader_parameter/node_size = Vector2(400, 400)
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=411784264]
 process_mode = 3
 layer = 5
 script = ExtResource("1_nya6k")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1054909835]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_kftxt")
 
 [node name="BG2" type="ColorRect" parent="." unique_id=1484450644]
 material = SubResource("ShaderMaterial_bume2")
@@ -166,6 +177,27 @@ theme_override_constants/outline_size = 20
 theme_override_font_sizes/normal_font_size = 40
 text = "Rate us well (pls gng)."
 horizontal_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=1404519124]
+clip_contents = false
+offset_left = 979.99994
+offset_top = 123.99999
+offset_right = 1898.0
+offset_bottom = 1010.0
+scale = Vector2(0.9362694, 0.9362694)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("8_bume2")
+theme_override_fonts/bold_font = ExtResource("8_bume2")
+theme_override_font_sizes/normal_font_size = 57
+theme_override_font_sizes/bold_font_size = 60
+bbcode_enabled = true
+text = "Esc - Pause Menu
+Hold E - Open Menu, Hover for Item
+Q - View Timer
+WASD or Arrows - Movement
+Enter or Space - Interact, Dialogue"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
