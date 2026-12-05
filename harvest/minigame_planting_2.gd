@@ -147,7 +147,7 @@ func dig():
 	await tween_2.finished
 	
 	add_child(hole)
-	
+	#change
 	hole.hide()
 	shovel.hide()
 	hole.global_position = Vector2(shovel_x, 980.0)
