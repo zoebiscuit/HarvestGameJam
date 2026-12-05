@@ -7,7 +7,7 @@ play test here: [minisoda-media.itch.io/our-hedgy-harvest](https://minisoda-medi
 
 -------------------------------------------------------------------
 
-## Donovan Donkey is threatening to replace Grandfather's garden with a data center!
+### Donovan Donkey is threatening to replace Grandfather's garden with a data center!
 
 Your goal in this game is to bounce back your Grandfather's garden while not losing confidence and trying to gain support from the community!
 
