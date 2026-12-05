@@ -203,6 +203,6 @@ To plant, walk up to a [b]planter[/b] and simply press [b][color=orange]Enter / 
 
 Afterwards, you must wait [b]2 minutes[/b] for plants to fully grow! Once done, collect them and go to the [color=lightgreen]big sign with the house on it[/color] in the town to sell to the community.
 
-Sell them well, and the [color=deepskyblue][b]Support Bar[/b][/color] increases!"
+Sell them well, and the [color=deepskyblue][b]Support Bar[/b][/color] increases, where you'll eventually be able to join together with the community to give that donkey a piece of your mind!"
 
 [connection signal="toggled" from="Settings/TabContainer/Settings/Control/CheckBox" to="Settings/TabContainer/Settings/Control/CheckBox" method="_on_toggled"]
