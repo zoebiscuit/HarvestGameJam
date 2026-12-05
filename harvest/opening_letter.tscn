@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://cm8ubuwyoy67r"]
 
 [ext_resource type="Script" uid="uid://c7tjp1wnghx6d" path="res://opening_letter.gd" id="1_0vmdr"]
-[ext_resource type="Shader" uid="uid://dpnqa4lulgye1" path="res://float.gdshader" id="1_lxaan"]
+[ext_resource type="Shader" path="res://float.gdshader" id="1_lxaan"]
 [ext_resource type="Texture2D" uid="uid://dq6peso72scgq" path="res://img/envelope.png" id="3_cx2ej"]
 [ext_resource type="Shader" uid="uid://bpo1cie3dsbim" path="res://tools/blur.gdshader" id="4_4v5uu"]
 [ext_resource type="FontFile" uid="uid://d1mec3qmuoe66" path="res://font/BadComic_Font_0_98/Web Open Font Format (.woff)/BadComic-Regular.woff2" id="5_bjwbk"]
 [ext_resource type="FontFile" uid="uid://cugn4yssf4ect" path="res://font/BadComic_Font_0_98/OpenType (.otf)/BadComic-Italic.otf" id="5_cx2ej"]
 [ext_resource type="Script" uid="uid://cnxs6b2sco2sp" path="res://button_texthover.gd" id="6_gy7wp"]
-[ext_resource type="AudioStream" uid="uid://c8yunmooidnek" path="res://SFX/706018__seth_makes_sounds__chill-game-music-123bpm.ogg" id="8_4v5uu"]
+[ext_resource type="AudioStream" uid="uid://cjelgnkmxfa1m" path="res://SFX/822777__nomisylad__emotive-outro-music-acoustic-guitar(1).wav" id="8_4v5uu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3f5hn"]
 shader = ExtResource("1_lxaan")
