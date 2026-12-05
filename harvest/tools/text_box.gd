@@ -2,6 +2,7 @@ extends Control
 @onready var header: RichTextLabel = $Panel/MarginContainer/VBoxContainer/Header
 @onready var body: RichTextLabel = $Panel/MarginContainer/VBoxContainer/Body
 @onready var panel: Panel = $Panel
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $Panel/AudioStreamPlayer2D
 
 signal advance
 
@@ -20,6 +21,7 @@ func talk(name: String, message: String, align="left"):
 	elif align == "left": panel.position = Vector2(117.0, 774.0)
 	
 	show()
+	audio_stream_player_2d.play()
 	header.text = name
 	body.visible_ratio = 0.0
 	
