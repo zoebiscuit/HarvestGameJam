@@ -2,12 +2,15 @@ extends Control
 
 @onready var b: Control = $TextBox
 @onready var animation_player: AnimationPlayer = $TextureRect/AnimationPlayer
+@onready var ohhyeah: AudioStreamPlayer = $OHHYEAH
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	Ui.fade_animation.play("fade_out")
 	await Ui.fade_animation.animation_finished
 	
+	Ui.fade_black()
 	await b.talk("You", "Everyone ready?")
 	await b.talk("?", "[shake]Yeah!", "right")
 	
@@ -19,6 +22,7 @@ func _ready() -> void:
 	await b.talk("You", "...Anywho,")
 	
 	await end_pic()
+	ohhyeah.play()
 	await b.talk("You", "We've got something to say to you!")
 	
 	Ui.fade_animation.play("fade_in")

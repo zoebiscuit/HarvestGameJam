@@ -191,11 +191,12 @@ theme_override_fonts/bold_font = ExtResource("8_bume2")
 theme_override_font_sizes/normal_font_size = 57
 theme_override_font_sizes/bold_font_size = 60
 bbcode_enabled = true
-text = "Esc - Pause Menu
-Hold E - Open Menu, Hover for Item
-Q - View Timer
-WASD or Arrows - Movement
-Enter or Space - Interact, Dialogue"
+text = "Esc [font_size=38]- Pause Menu[/font_size]
+Hold E [font_size=38]- Open Menu, Hover for Item[/font_size]
+Q [font_size=38]- View Timer[/font_size]
+WASD or Arrows [font_size=38]- Movement[/font_size]
+Enter or Space [font_size=38]- Interact, Dialogue[/font_size]
+"
 horizontal_alignment = 1
 vertical_alignment = 1
 

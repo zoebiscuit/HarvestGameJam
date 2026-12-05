@@ -45,7 +45,7 @@ func _ready() -> void:
 			print(option.count)
 			option.count = 0 # used them all
 	
-	
+	Ui.item_menu.can_open = true
 	Ui.fade_animation.play("fade_in")
 	await Ui.fade_animation.animation_finished
 		

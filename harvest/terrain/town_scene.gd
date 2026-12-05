@@ -22,6 +22,7 @@ func _ready() -> void:
 			Ui.currently_teleporting = false
 			
 		"neighborhood_minigame": 
+			Ui.item_menu.can_open = true
 			player.can_move = false
 			player.anim_sprite.set_animation("up_idle")
 			player.position = Vector2(7376.0, 3515.0)

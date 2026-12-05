@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://brte2gp1vr7fx" path="res://tools/text_box.tscn" id="1_wo5jl"]
 [ext_resource type="Texture2D" uid="uid://bl03s5rilg3ao" path="res://img/final_ART.png" id="2_ayyxh"]
 [ext_resource type="AudioStream" uid="uid://de2bdsod6g2sw" path="res://SFX/730217__seth_makes_sounds__guitar-beat-thing.ogg" id="4_1jnvm"]
+[ext_resource type="AudioStream" uid="uid://dj6d3jrh85ql6" path="res://SFX/Warning/Warning_04.ogg" id="5_rfeu3"]
 
 [sub_resource type="Animation" id="Animation_1jnvm"]
 length = 0.001
@@ -76,3 +77,6 @@ layout_mode = 1
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2032753167]
 stream = ExtResource("4_1jnvm")
 autoplay = true
+
+[node name="OHHYEAH" type="AudioStreamPlayer" parent="." unique_id=1607312023]
+stream = ExtResource("5_rfeu3")

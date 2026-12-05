@@ -9,6 +9,7 @@ extends CanvasLayer
 @onready var icon_2: TextureRect = $Icon2
 
 @onready var item_menu = $ItemMenu
+@onready var fade_color: ColorRect = $FadeColor
 
 @onready var support_bar = $SupportBar
 @onready var confidence_bar = $ConfidenceBar
@@ -108,6 +109,8 @@ func show_window(message: String):
 	window.hide()
 	return
 
+func fade_black(): fade_color.color = Color(0.0, 0.0, 0.0, 1.0)
+	
 
 func close_window() -> void:
 	window.hide()
