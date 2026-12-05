@@ -55,10 +55,12 @@ var loading_screen = preload("res://loading_screen.tscn")
 
 func _ready() -> void:
 	add_child(audio_player)
+	audio_player.bus = &"SFX"
 	
 	for button: BaseButton in get_tree().get_nodes_in_group("normal_buttons"):
 		button.pressed.connect(_on_group_button_pressed.bind(button))
 		button.mouse_entered.connect(hover.bind(button))
+
 
 func _on_group_button_pressed(button: BaseButton) -> void:
 	audio_player.volume_db = -5.0
