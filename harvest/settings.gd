@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@export var bus_name: String = "Master"
+var bus_index : int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,3 +21,5 @@ func close():
 
 func _on_close_pressed() -> void:
 	close()
+
+	

@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bhwiajxdg6smb" path="res://settings.gd" id="1_gc0em"]
 [ext_resource type="Shader" uid="uid://bpo1cie3dsbim" path="res://tools/blur.gdshader" id="2_gc0em"]
 [ext_resource type="Theme" uid="uid://btibvqkkc41uo" path="res://themes/GeneralButtonTheme.tres" id="3_cj1lu"]
-[ext_resource type="FontFile" uid="uid://dk6ggj11oqke3" path="res://font/BadComic_Font_0_98/OpenType (.otf)/BadComic-Regular.otf" id="5_3j6r5"]
 [ext_resource type="Texture2D" uid="uid://dse8wf7p08ukn" path="res://img/Ninepactrect1.png" id="5_cj1lu"]
 [ext_resource type="FontFile" uid="uid://d1mec3qmuoe66" path="res://font/BadComic_Font_0_98/Web Open Font Format (.woff)/BadComic-Regular.woff2" id="6_3lj6o"]
 [ext_resource type="FontFile" uid="uid://cugn4yssf4ect" path="res://font/BadComic_Font_0_98/OpenType (.otf)/BadComic-Italic.otf" id="7_6mhpt"]
@@ -56,11 +55,29 @@ clip_tabs = false
 layout_mode = 2
 metadata/_tab_index = 0
 
+[node name="Control" type="Control" parent="Settings/TabContainer/Settings" unique_id=1735087238]
+anchors_preset = 0
+offset_left = 30.0
+offset_top = 534.0
+offset_right = 1472.0
+offset_bottom = 717.0
+
+[node name="CheckBox" type="CheckBox" parent="Settings/TabContainer/Settings/Control" unique_id=1086019346 groups=["normal_buttons"]]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 32.0
+offset_right = 886.0
+offset_bottom = 187.0
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_5m7uw")
+text = "Mute"
+alignment = 1
+
 [node name="MarginContainer" type="MarginContainer" parent="Settings/TabContainer/Settings" unique_id=2136267303]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = -269.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 30
@@ -90,6 +107,10 @@ vertical_alignment = 1
 [node name="ProgressBar" type="HSlider" parent="Settings/TabContainer/Settings/MarginContainer/VBoxContainer3/VBoxContainer" unique_id=1036554266]
 custom_minimum_size = Vector2(800, 100)
 layout_mode = 2
+max_value = 1.0
+step = 0.001
+script = ExtResource("4_cj1lu")
+bus_name = "Master"
 
 [node name="VBoxContainer2" type="HBoxContainer" parent="Settings/TabContainer/Settings/MarginContainer/VBoxContainer3" unique_id=912316402]
 custom_minimum_size = Vector2(200, 100)
@@ -109,6 +130,9 @@ vertical_alignment = 1
 [node name="ProgressBar" type="HSlider" parent="Settings/TabContainer/Settings/MarginContainer/VBoxContainer3/VBoxContainer2" unique_id=1779458072]
 custom_minimum_size = Vector2(800, 100)
 layout_mode = 2
+max_value = 1.0
+step = 0.001
+script = ExtResource("4_cj1lu")
 
 [node name="VBoxContainer3" type="HBoxContainer" parent="Settings/TabContainer/Settings/MarginContainer/VBoxContainer3" unique_id=1884578858]
 custom_minimum_size = Vector2(200, 100)
@@ -128,19 +152,10 @@ vertical_alignment = 1
 [node name="ProgressBar" type="HSlider" parent="Settings/TabContainer/Settings/MarginContainer/VBoxContainer3/VBoxContainer3" unique_id=2135029009]
 custom_minimum_size = Vector2(800, 100)
 layout_mode = 2
-
-[node name="Control" type="Control" parent="Settings/TabContainer/Settings/MarginContainer" unique_id=1735087238]
-layout_mode = 2
-
-[node name="CheckBox" type="CheckBox" parent="Settings/TabContainer/Settings/MarginContainer/Control" unique_id=1086019346 groups=["normal_buttons"]]
-layout_mode = 0
-offset_left = 564.0
-offset_top = 426.0
-offset_right = 958.0
-offset_bottom = 578.0
-theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_5m7uw")
-text = "Mute"
-alignment = 1
+max_value = 1.0
+step = 0.001
+script = ExtResource("4_cj1lu")
+bus_name = "Ambience"
 
 [node name="Help" type="TabBar" parent="Settings/TabContainer" unique_id=1517387239]
 visible = false
