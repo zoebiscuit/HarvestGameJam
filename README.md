@@ -19,11 +19,11 @@ To plant, walk up to a planter and simply press Enter / Space. You will do mini-
 
 Sell them well, and the Support Bar increases, where then you'll eventually be able to join together with the community to give that politician a piece of your mind!
 
-<img width="794" height="444" alt="image" src="https://github.com/user-attachments/assets/8d95f70d-cb2e-4b81-9b63-b93692069658" />
-<img width="794" height="443" alt="image" src="https://github.com/user-attachments/assets/754de609-a87c-4552-a028-0846d807a42d" />
-<img width="794" height="442" alt="image" src="https://github.com/user-attachments/assets/8d618f81-17ff-46b2-92fc-15a5837b0341" />
-<img width="794" height="445" alt="image" src="https://github.com/user-attachments/assets/1008cef4-023e-4ba4-95e1-09f8b0e0ea17" />
-<img width="794" height="444" alt="image" src="https://github.com/user-attachments/assets/e09c1426-2a3b-4657-bb44-601aa8029f03" />
+<img width="445" height=auto alt="image" src="https://github.com/user-attachments/assets/8d95f70d-cb2e-4b81-9b63-b93692069658" />
+<img width="445" height=auto alt="image" src="https://github.com/user-attachments/assets/754de609-a87c-4552-a028-0846d807a42d" />
+<img width="445" height=auto alt="image" src="https://github.com/user-attachments/assets/8d618f81-17ff-46b2-92fc-15a5837b0341" />
+<img width="445" height=auto alt="image" src="https://github.com/user-attachments/assets/1008cef4-023e-4ba4-95e1-09f8b0e0ea17" />
+<img width="445" height=auto alt="image" src="https://github.com/user-attachments/assets/e09c1426-2a3b-4657-bb44-601aa8029f03" />
 
 
 -------------------------------------------------------------------
