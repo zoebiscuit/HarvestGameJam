@@ -5,6 +5,8 @@ extends CanvasLayer
 @onready var window_text = $Window/MarginContainer/Panel/MarginContainer/VBoxContainer/MarginContainer/RichTextLabel2
 @onready var window_sfx: AudioStreamPlayer = $Window/AudioStreamPlayer
 @onready var timer: Control = $Timer
+@onready var icon: TextureRect = $Icon
+@onready var icon_2: TextureRect = $Icon2
 
 @onready var item_menu = $ItemMenu
 

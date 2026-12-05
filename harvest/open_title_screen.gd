@@ -3,7 +3,15 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	Ui.fade_animation.play("fade_out")
+	await Ui.fade_animation.animation_finished
+	
+	Ui.support_bar.show()
+	Ui.icon.show()
+	Ui.icon_2.show()
+	Ui.confidence_bar.show()
+	Ui.item_menu.can_open = false
+	Ui.hide()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -12,6 +20,7 @@ func _process(delta: float) -> void:
 
 
 func _on_title_screen_start() -> void:
+	Ui.show()
 	
 	Ui.last_location = "start"
 	Ui.fade_animation.play("fade_in")
