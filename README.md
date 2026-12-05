@@ -3,6 +3,8 @@
 
 Thanks for checking us out! We've spent 64 collective hours on this game and then some for art. We hope you like it and enjoy Ava's art and our code!
 
+play test here: [minisoda-media.itch.io/our-hedgy-harvest](https://minisoda-media.itch.io/our-hedgy-harvest)
+
 -------------------------------------------------------------------
 
 Donovan Donkey is threatening to replace Grandfather's garden with a data center!
