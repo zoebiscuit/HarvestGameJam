@@ -11,12 +11,12 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3f5hn"]
 shader = ExtResource("1_lxaan")
-shader_parameter/bob_height = 20.8750009915625
-shader_parameter/bob_speed = 2.5
-shader_parameter/tilt_amount = 10.4350004956625
+shader_parameter/bob_height = 14.7110006987725
+shader_parameter/bob_speed = 2.286000108585
+shader_parameter/tilt_amount = 3.590000170525
 shader_parameter/shadow_color = Color(0, 0, 0.4544315, 0.36862746)
 shader_parameter/shadow_offset = Vector2(16.11, 17.27)
-shader_parameter/dynamic_shadow_height = true
+shader_parameter/dynamic_shadow_height = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rxf60"]
 shader = ExtResource("4_4v5uu")
