@@ -201,6 +201,8 @@ When you start, you must talk to your [b]Grandfather[/b]. Afterwards, you can [c
 
 To plant, walk up to a [b]planter[/b] and simply press [b][color=orange]Enter / Space[/color][/b]. You will do minigames where you must [b][color=orange]click and hold[/color][/b] to complete them.
 
-Afterwards, you must wait [b]2 minutes[/b] for completion"
+Afterwards, you must wait [b]2 minutes[/b] for plants to fully grow! Once done, collect them and go to the [color=lightgreen]big sign with the house on it[/color] in the town to sell to the community.
+
+Sell them well, and the [color=deepskyblue][b]Support Bar[/b][/color] increases!"
 
 [connection signal="toggled" from="Settings/TabContainer/Settings/Control/CheckBox" to="Settings/TabContainer/Settings/Control/CheckBox" method="_on_toggled"]
