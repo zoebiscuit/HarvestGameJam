@@ -25,6 +25,9 @@ var frog_casual := false
 var duck_start := false
 var duck_casual := false
 
+var kid_duck_start := false
+var kid_duck_casual := false
+
 var dog_start := false
 var dog_casual := false
 

@@ -116,6 +116,6 @@ TabBar/styles/tab_selected = SubResource("StyleBoxFlat_1j5fg")
 TabBar/styles/tab_unselected = SubResource("StyleBoxFlat_1j5fg")
 TabContainer/font_sizes/font_size = 44
 TabContainer/styles/panel = SubResource("StyleBoxFlat_74rsg")
-TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_74rsg")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_3f5hn")
 TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_3f5hn")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_v6uli")

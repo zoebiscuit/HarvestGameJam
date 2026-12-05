@@ -7,12 +7,16 @@
 [ext_resource type="FontFile" uid="uid://d1mec3qmuoe66" path="res://font/BadComic_Font_0_98/Web Open Font Format (.woff)/BadComic-Regular.woff2" id="5_bjwbk"]
 [ext_resource type="FontFile" uid="uid://cugn4yssf4ect" path="res://font/BadComic_Font_0_98/OpenType (.otf)/BadComic-Italic.otf" id="5_cx2ej"]
 [ext_resource type="Script" uid="uid://cnxs6b2sco2sp" path="res://button_texthover.gd" id="6_gy7wp"]
+[ext_resource type="AudioStream" uid="uid://c8yunmooidnek" path="res://SFX/706018__seth_makes_sounds__chill-game-music-123bpm.ogg" id="8_4v5uu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3f5hn"]
 shader = ExtResource("1_lxaan")
 shader_parameter/bob_height = 20.8750009915625
 shader_parameter/bob_speed = 2.5
 shader_parameter/tilt_amount = 10.4350004956625
+shader_parameter/shadow_color = Color(0, 0, 0.4544315, 0.36862746)
+shader_parameter/shadow_offset = Vector2(16.11, 17.27)
+shader_parameter/dynamic_shadow_height = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rxf60"]
 shader = ExtResource("4_4v5uu")
@@ -260,6 +264,11 @@ script = ExtResource("6_gy7wp")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=409306607]
 libraries/ = SubResource("AnimationLibrary_i5vb8")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1995558695]
+stream = ExtResource("8_4v5uu")
+pitch_scale = 1.2
+autoplay = true
 
 [connection signal="pressed" from="Letter/TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="mouse_entered" from="Text/Start" to="Text/Start" method="_on_mouse_entered"]

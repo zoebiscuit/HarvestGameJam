@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://bhwiajxdg6smb" path="res://settings.gd" id="1_gc0em"]
 [ext_resource type="Shader" uid="uid://bpo1cie3dsbim" path="res://tools/blur.gdshader" id="2_gc0em"]
 [ext_resource type="Theme" uid="uid://btibvqkkc41uo" path="res://themes/GeneralButtonTheme.tres" id="3_cj1lu"]
+[ext_resource type="FontFile" uid="uid://dk6ggj11oqke3" path="res://font/BadComic_Font_0_98/OpenType (.otf)/BadComic-Regular.otf" id="5_3j6r5"]
 [ext_resource type="Texture2D" uid="uid://dse8wf7p08ukn" path="res://img/Ninepactrect1.png" id="5_cj1lu"]
+[ext_resource type="FontFile" uid="uid://d1mec3qmuoe66" path="res://font/BadComic_Font_0_98/Web Open Font Format (.woff)/BadComic-Regular.woff2" id="6_3lj6o"]
+[ext_resource type="FontFile" uid="uid://cugn4yssf4ect" path="res://font/BadComic_Font_0_98/OpenType (.otf)/BadComic-Italic.otf" id="7_6mhpt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_71mqq"]
 shader = ExtResource("2_gc0em")
@@ -159,15 +162,68 @@ theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Settings/TabContainer/Help/VBoxContainer/MarginContainer" unique_id=137859232]
-custom_minimum_size = Vector2(0, 300)
+custom_minimum_size = Vector2(0, 600)
+clip_contents = false
 layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0.19398622, 0.36052072, 1)
+theme_override_constants/outline_size = 19
+theme_override_fonts/normal_font = ExtResource("5_3j6r5")
+theme_override_fonts/bold_font = ExtResource("6_3lj6o")
+theme_override_fonts/italics_font = ExtResource("7_6mhpt")
 theme_override_font_sizes/normal_font_size = 36
-text = "Need Help? Here's a short guide for u gng:"
+theme_override_font_sizes/bold_font_size = 36
+theme_override_font_sizes/bold_italics_font_size = 36
+theme_override_font_sizes/italics_font_size = 36
+theme_override_font_sizes/mono_font_size = 36
+bbcode_enabled = true
+text = "Your goal in this game is to [b][color=gold]not lose confidence[/color][/b] while trying to [b][color=deepskyblue]gain support[/color][/b] for your Grandfather's garden!
+
+To win, you must have a full [color=deepskyblue][b]Support Bar[/b][/color] without depleting your [color=gold][b]Confidence Bar[/b][/color]!!
+
+When you start, you must talk to your [b]Grandfather[/b]. Afterwards, you can [color=lightgreen]plant[/color] and [color=lightgreen]travel[/color]!
+
+To plant, walk up to a [b]planter[/b] and simply press [b][color=orange]Enter / Space[/color][/b]. You will do minigames where you must [b][color=orange]click and hold[/color][/b] to complete them.
+
+Afterwards, you must wait [b]2 minutes[/b] for completion (viewable when holding [b][color=orange]Q[/color][/b]). In the meantime, you can talk to people in [b]town[/b]! The town is located in the [i]top-right corner[/i] of the farm area.
+
+When finished, the planters will give you [color=lightgreen][b]produce[/b][/color] when clicked. You can use the produce to [b][color=deepskyblue]gain support[/color][/b] for your Grandfather's garden over in the [b]neighborhoods[/b] in the [i]bottom-right corner[/i] of the town map.
+"
 
 [node name="About" type="TabBar" parent="Settings/TabContainer" unique_id=659653739]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Settings/TabContainer/About" unique_id=1637280850]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Settings/TabContainer/About/VBoxContainer" unique_id=1671605051]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Settings/TabContainer/About/VBoxContainer/MarginContainer" unique_id=1912108610]
+custom_minimum_size = Vector2(0, 600)
+clip_contents = false
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0.19398622, 0.36052072, 1)
+theme_override_constants/outline_size = 19
+theme_override_fonts/normal_font = ExtResource("5_3j6r5")
+theme_override_fonts/bold_font = ExtResource("6_3lj6o")
+theme_override_fonts/italics_font = ExtResource("7_6mhpt")
+theme_override_font_sizes/normal_font_size = 36
+theme_override_font_sizes/bold_font_size = 36
+theme_override_font_sizes/bold_italics_font_size = 36
+theme_override_font_sizes/italics_font_size = 36
+theme_override_font_sizes/mono_font_size = 36
+bbcode_enabled = true
+text = "My sister and i made this game yo, and im too lazy to put more here lol"
 
 [node name="Close" type="Button" parent="." unique_id=1298034759 groups=["normal_buttons"]]
 modulate = Color(2.2855155, 2.2855155, 2.2855155, 1)

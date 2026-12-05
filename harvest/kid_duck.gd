@@ -19,9 +19,9 @@ func _ready() -> void:
 # Called when the node enters the scene tree for the first time.
 func _unhandled_input(event: InputEvent) -> void:
 	if area_2d.overlaps_body(player) and event.is_action_pressed("enter"):
-		if !Global.duck_start:
+		if !Global.kid_duck_start:
 			start_conversation()
-		elif Global.duck_casual:
+		elif Global.kid_duck_casual:
 			random_convo()
 
 
@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 
 func start_conversation():
 	Ui.hide()
-	Global.duck_start = true
+	Global.kid_duck_start = true
 	player.can_move = false
 	
 	remote.update_position = true
@@ -51,7 +51,7 @@ func start_conversation():
 	Ui.show()
 	
 	await get_tree().create_timer(1.0).timeout
-	Global.duck_casual = true
+	Global.kid_duck_casual = true
 	
 func random_convo():
 	
@@ -60,7 +60,7 @@ func random_convo():
 	remote.update_position = true
 	player_remote.update_position = false
 	
-	Global.duck_casual = false
+	Global.kid_duck_casual = false
 	
 	match choice:
 		1: 
@@ -82,4 +82,4 @@ func random_convo():
 	
 	player.can_move = true
 	await get_tree().create_timer(1.0).timeout
-	Global.duck_casual = true
+	Global.kid_duck_casual = true

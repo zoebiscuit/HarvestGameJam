@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://da4dcfn1ua5fe" path="res://terrain/seashells.tscn" id="17_lep1p"]
 [ext_resource type="PackedScene" uid="uid://vuxhedmi3csx" path="res://terrain/sign.tscn" id="19_0gymt"]
 [ext_resource type="AudioStream" uid="uid://gcuwkq4i8teb" path="res://SFX/Songs/770969__nicpressley__jazz-chords-gm-approximately.ogg" id="19_hh5ci"]
+[ext_resource type="Shader" uid="uid://dbcplf3cu8rju" path="res://credits.gdshader" id="20_hh5ci"]
 [ext_resource type="Script" uid="uid://d2cjrduhappak" path="res://boat.gd" id="22_a7558"]
 [ext_resource type="AudioStream" uid="uid://cg4nypobpnwli" path="res://SFX/Foley/boathorn.wav" id="24_caql8"]
 [ext_resource type="AudioStream" uid="uid://cidynesrjhwgo" path="res://SFX/Foley/water-boat.ogg" id="25_bwir6"]
@@ -511,6 +512,49 @@ light_mode = 1
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_fa2y2"]
 gradient = SubResource("Gradient_3wb5j")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3f5hn"]
+shader = ExtResource("20_hh5ci")
+shader_parameter/circle_size = 1.04999995231628
+shader_parameter/screen_width = 1920.0
+shader_parameter/screen_height = 1080.0
+
+[sub_resource type="Animation" id="Animation_e03yg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/circle_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.04999995231628]
+}
+
+[sub_resource type="Animation" id="Animation_yxhg5"]
+resource_name = "close"
+length = 3.8333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/circle_size")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 3.4822018),
+"update": 0,
+"values": [1.04999995231628, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_12gt1"]
+_data = {
+&"RESET": SubResource("Animation_e03yg"),
+&"close": SubResource("Animation_yxhg5")
+}
+
 [node name="Credits" type="Node" unique_id=27969217]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=726812213]
@@ -924,4 +968,21 @@ bus = &"Music"
 playback_type = 1
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2086700712]
-color = Color(0.53354836, 0.14071867, 0.15530834, 1)
+color = Color(0.44644195, 0.2698148, 0.15702322, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=161162859]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=812044474]
+top_level = true
+z_index = 1000
+z_as_relative = false
+material = SubResource("ShaderMaterial_3f5hn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer" unique_id=361469]
+libraries/ = SubResource("AnimationLibrary_12gt1")
