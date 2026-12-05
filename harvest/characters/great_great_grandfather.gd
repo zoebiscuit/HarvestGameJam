@@ -48,7 +48,7 @@ func start_conversation():
 	await speech_bubble.say("I'm in dire need of your help!", "positive")
 	await speech_bubble.say("You must've read my letter.", "positive")
 	await speech_bubble.say("An [shake]EVIL[/shake] man has entered the island,", "neutral")
-	await speech_bubble.say("and has made my garden loose customers.", "negative")
+	await speech_bubble.say("and has made my garden lose customers.", "negative")
 	await speech_bubble.say("Anyone can tell just by looking...", "negative")
 	await speech_bubble.say("...but your old great great grandpa has been sickly these past months.", "negative")
 	await speech_bubble.say("My garden hasn't boded well because of that,", "neutral")
