@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://da4dcfn1ua5fe" path="res://terrain/seashells.tscn" id="17_lep1p"]
 [ext_resource type="PackedScene" uid="uid://vuxhedmi3csx" path="res://terrain/sign.tscn" id="19_0gymt"]
 [ext_resource type="AudioStream" uid="uid://gcuwkq4i8teb" path="res://SFX/Songs/770969__nicpressley__jazz-chords-gm-approximately.ogg" id="19_hh5ci"]
-[ext_resource type="Shader" uid="uid://dbcplf3cu8rju" path="res://credits.gdshader" id="20_hh5ci"]
+[ext_resource type="Shader" path="res://credits.gdshader" id="20_hh5ci"]
 [ext_resource type="Script" uid="uid://d2cjrduhappak" path="res://boat.gd" id="22_a7558"]
 [ext_resource type="AudioStream" uid="uid://cg4nypobpnwli" path="res://SFX/Foley/boathorn.wav" id="24_caql8"]
 [ext_resource type="AudioStream" uid="uid://cidynesrjhwgo" path="res://SFX/Foley/water-boat.ogg" id="25_bwir6"]
@@ -921,7 +921,7 @@ Art
 [wave]Ava Bisset[/wave]
 
 Music 
-[wave]Seth_Makes_Sounds  on Freesound, etc.[/wave]
+[wave]Seth_Makes_Sounds  on Freesound, Opening Music by NomisYlad
 
 Shaders 
 [wave]Godot Shaders[/wave]
