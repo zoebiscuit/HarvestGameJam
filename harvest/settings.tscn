@@ -205,4 +205,13 @@ Afterwards, you must wait [b]2 minutes[/b] for plants to fully grow! Once done, 
 
 Sell them well, and the [color=deepskyblue][b]Support Bar[/b][/color] increases, where you'll eventually be able to join together with the community to give that donkey a piece of your mind!"
 
+[node name="Button" type="Button" parent="." unique_id=1761750334]
+offset_left = 1421.0
+offset_top = 864.0
+offset_right = 1779.0
+offset_bottom = 1019.0
+theme = ExtResource("3_cj1lu")
+text = "Close"
+
 [connection signal="toggled" from="Settings/TabContainer/Settings/Control/CheckBox" to="Settings/TabContainer/Settings/Control/CheckBox" method="_on_toggled"]
+[connection signal="pressed" from="Button" to="." method="_on_close_button_pressed"]

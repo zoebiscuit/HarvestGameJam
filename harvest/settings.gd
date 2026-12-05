@@ -23,3 +23,7 @@ func _on_close_pressed() -> void:
 	close()
 
 	
+
+
+func _on_close_button_pressed() -> void:
+	close()
