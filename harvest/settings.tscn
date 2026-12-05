@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://bpo1cie3dsbim" path="res://tools/blur.gdshader" id="2_gc0em"]
 [ext_resource type="Theme" uid="uid://btibvqkkc41uo" path="res://themes/GeneralButtonTheme.tres" id="3_cj1lu"]
 [ext_resource type="Script" uid="uid://b7xm5yullyu1m" path="res://progress_bar.gd" id="5_3j6r5"]
+[ext_resource type="Script" uid="uid://jkeqoj6c4y5b" path="res://muted.gd" id="5_3lj6o"]
 [ext_resource type="Texture2D" uid="uid://dse8wf7p08ukn" path="res://img/Ninepactrect1.png" id="5_cj1lu"]
 [ext_resource type="FontFile" uid="uid://d1mec3qmuoe66" path="res://font/BadComic_Font_0_98/Web Open Font Format (.woff)/BadComic-Regular.woff2" id="6_3lj6o"]
 [ext_resource type="FontFile" uid="uid://cugn4yssf4ect" path="res://font/BadComic_Font_0_98/OpenType (.otf)/BadComic-Italic.otf" id="7_6mhpt"]
@@ -72,6 +73,7 @@ offset_bottom = 187.0
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_5m7uw")
 text = "Mute"
 alignment = 1
+script = ExtResource("5_3lj6o")
 
 [node name="MarginContainer" type="MarginContainer" parent="Settings/TabContainer/Settings" unique_id=2136267303]
 layout_mode = 1
@@ -178,8 +180,8 @@ theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Settings/TabContainer/Help/VBoxContainer/MarginContainer" unique_id=137859232]
-custom_minimum_size = Vector2(0, 600)
 clip_contents = false
+custom_minimum_size = Vector2(0, 600)
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0.19398622, 0.36052072, 1)
 theme_override_constants/outline_size = 19
@@ -200,3 +202,5 @@ When you start, you must talk to your [b]Grandfather[/b]. Afterwards, you can [c
 To plant, walk up to a [b]planter[/b] and simply press [b][color=orange]Enter / Space[/color][/b]. You will do minigames where you must [b][color=orange]click and hold[/color][/b] to complete them.
 
 Afterwards, you must wait [b]2 minutes[/b] for completion (viewable"
+
+[connection signal="toggled" from="Settings/TabContainer/Settings/Control/CheckBox" to="Settings/TabContainer/Settings/Control/CheckBox" method="_on_toggled"]
